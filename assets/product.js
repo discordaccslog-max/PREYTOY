@@ -158,9 +158,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- countdown ---- */
   function saleWindow(now) {
-    if (now < STORE.sale.end) return { name: `${STORE.sale.name} sale live`, end: STORE.sale.end };
+    if (now < STORE.sale.end) return { name: `${STORE.sale.name} Sale`, end: STORE.sale.end };
     const end = new Date(now); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
-    return { name: 'Weekend sale live', end };
+    return { name: 'Weekend Sale', end };
   }
   const pad = (n) => String(n).padStart(2, '0');
   function tick() {
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const w = saleWindow(now);
     const ms = Math.max(0, w.end - now);
     $('sale-name').textContent = w.name;
-    $('sale-ends').textContent = `Ends ${Delivery.fmtLong(w.end)} at midnight`;
+    $('sale-ends').textContent = `Ends ${Delivery.fmtLong(w.end)}`;
     $('cd-d').textContent = pad(Math.floor(ms / 864e5));
     $('cd-h').textContent = pad(Math.floor(ms / 36e5) % 24);
     $('cd-m').textContent = pad(Math.floor(ms / 6e4) % 60);

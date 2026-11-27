@@ -13,7 +13,7 @@ const STORE = {
     title: 'PreyToy 3D Dog Projector',
     short: 'PreyToy',
     tagline: 'A squirrel hunt for your dog',
-    price: 44.99,
+    price: 24.99,
     compareAt: 64.99,
     colors: [
       { id: 'orange', name: 'Orange', hex: '#F07A1F', img: 'img/dog-orange' },
