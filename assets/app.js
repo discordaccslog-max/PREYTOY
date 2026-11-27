@@ -76,6 +76,26 @@ const Delivery = (() => {
   return { estimate, isBiz, fmt, fmtLong, range, windowText };
 })();
 
+/* ---------- sale window (Black Friday, then a rolling weekend sale) ---------- */
+function saleWindow(now = new Date()) {
+  if (now < STORE.sale.end) return { label: STORE.sale.name, name: `${STORE.sale.name} Sale`, end: STORE.sale.end };
+  const end = new Date(now); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
+  return { label: 'Weekend', name: 'Weekend Sale', end };
+}
+const salePct = () => Math.round((1 - STORE.product.price / STORE.product.compareAt) * 100);
+const pad2 = (n) => String(n).padStart(2, '0');
+function renderCountdown(ids, now = new Date()) {
+  const w = saleWindow(now);
+  const ms = Math.max(0, w.end - now);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set(ids.name, w.name);
+  set(ids.ends, `Ends ${Delivery.fmtLong(w.end)}`);
+  set(ids.d, pad2(Math.floor(ms / 864e5)));
+  set(ids.h, pad2(Math.floor(ms / 36e5) % 24));
+  set(ids.m, pad2(Math.floor(ms / 6e4) % 60));
+  set(ids.s, pad2(Math.floor(ms / 1e3) % 60));
+}
+
 const cutoffLabel = () => { const h = STORE.shipping.cutoffHour; return `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`; };
 
 /* ---------- storage (never required for the page to render) ---------- */
@@ -163,9 +183,8 @@ const starsHTML = (n, cls = 'stars') => `<span class="${cls}" role="img" aria-la
 function renderChrome() {
   const est = Delivery.estimate();
   const P = STORE.product;
-  const save = Math.round((1 - P.price / P.compareAt) * 100);
   const ann = [
-    `${new Date() < STORE.sale.end ? STORE.sale.name : 'Weekend'} sale – save ${save}%`,
+    `${saleWindow().label} sale – save ${salePct()}%`,
     'Squirrels that pop up for your dog to catch',
     'Orange, Red or Blue',
     `Free tracked shipping – ${Delivery.windowText(STORE.shipping.standard)}`,

@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('product-title').textContent = P.title;
   $('price').innerHTML = `${money(P.price)}<small>${STORE.currency}</small>`;
   $('compare').textContent = money(P.compareAt);
-  $('save-pill').textContent = `Save ${Math.round((1 - P.price / P.compareAt) * 100)}%`;
+  $('save-pill').textContent = `Save ${salePct()}%`;
   $('pay-icons').innerHTML = payIconsHTML();
   const star = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 7.2h7.6l-6.1 4.5 2.3 7.3L12 17l-6.4 4.5 2.3-7.3-6.1-4.5h7.6z"/></svg>';
   $('tp-stars').innerHTML = [1, 2, 3, 4, 5].map((i) => `<span class="${STORE.rating >= i ? '' : 'half'}">${star}</span>`).join('');
@@ -157,24 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---- countdown ---- */
-  function saleWindow(now) {
-    if (now < STORE.sale.end) return { name: `${STORE.sale.name} Sale`, end: STORE.sale.end };
-    const end = new Date(now); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
-    return { name: 'Weekend Sale', end };
-  }
-  const pad = (n) => String(n).padStart(2, '0');
-  function tick() {
-    const now = new Date();
-    const w = saleWindow(now);
-    const ms = Math.max(0, w.end - now);
-    $('sale-name').textContent = w.name;
-    $('sale-ends').textContent = `Ends ${Delivery.fmtLong(w.end)}`;
-    $('cd-d').textContent = pad(Math.floor(ms / 864e5));
-    $('cd-h').textContent = pad(Math.floor(ms / 36e5) % 24);
-    $('cd-m').textContent = pad(Math.floor(ms / 6e4) % 60);
-    $('cd-s').textContent = pad(Math.floor(ms / 1e3) % 60);
-  }
-  tick(); setInterval(tick, 1000);
+  const cdIds = { name: 'sale-name', ends: 'sale-ends', d: 'cd-d', h: 'cd-h', m: 'cd-m', s: 'cd-s' };
+  renderCountdown(cdIds); setInterval(() => renderCountdown(cdIds), 1000);
 
   /* ---- delivery timeline (calculated from today) ---- */
   function renderDelivery() {

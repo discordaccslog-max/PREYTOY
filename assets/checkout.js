@@ -62,8 +62,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const codeOff = co.code ? Math.min(STORE.discountCodes[co.code], t.subtotal) : 0;
     const ship = methods.find((m) => m.id === co.ship).price;
     const total = round2(t.subtotal + t.addonTotal - codeOff + ship);
-    const saved = round2(t.compare - t.subtotal + codeOff);
-    return { ...t, codeOff, ship, total, saved };
+    const saleOff = round2(t.compare - t.subtotal);
+    const saved = round2(saleOff + codeOff);
+    return { ...t, codeOff, ship, total, saleOff, saved };
   }
 
   function renderSummary() {
@@ -72,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li class="sum-line">
         <span class="sum-thumb"><img src="${col.img}-480.webp" alt="${P.short} in ${col.name}" width="64" height="64"><span class="sum-qty" aria-label="Quantity ${l.qty}">${l.qty}</span></span>
         <span class="sum-name"><strong>${P.title}</strong><small>${col.name}</small></span>
-        <span class="sum-price">${money(l.qty * P.price)}</span>
+        <span class="sum-price"><s>${money(l.qty * P.compareAt)}</s>${money(l.qty * P.price)}</span>
       </li>`; }).join('') + c.addons.map((a) => `
       <li class="sum-line sum-line-addon">
         <span class="sum-thumb sum-thumb-ico">${icon(a.id === 'protection' ? 'shield-check' : 'circle-check')}</span>
@@ -81,7 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </li>`).join('');
     const items = `${c.qty} item${c.qty === 1 ? '' : 's'}`;
     $('sum-totals').innerHTML = `
-      <div><dt>Subtotal · ${items}</dt><dd>${money(c.subtotal + c.addonTotal)}</dd></div>
+      <div><dt>Subtotal · ${items}</dt><dd>${money(c.compare + c.addonTotal)}</dd></div>
+      ${c.saleOff ? `<div class="save"><dt>${saleWindow().label} discount (${salePct()}% off)</dt><dd>−${money(c.saleOff)}</dd></div>` : ''}
       ${c.codeOff ? `<div class="save"><dt>Discount · ${co.code} <button type="button" class="link-btn" id="code-remove">Remove</button></dt><dd>−${money(c.codeOff)}</dd></div>` : ''}
       <div><dt>Shipping · ${methods.find((m) => m.id === co.ship).name}</dt><dd>${c.ship ? money(c.ship) : 'Free'}</dd></div>
       <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(c.total)}</dd></div>
@@ -147,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.color(l.color).name, img: Cart.color(l.color).img, price: round2(l.qty * P.price) })),
       addons: c.addons.map((a) => ({ name: a.name, price: a.price })),
       ship: { id: m.id, name: m.name, carrier: m.carrier, price: m.price, window: Delivery.windowText(m) },
-      totals: { subtotal: c.subtotal, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
+      totals: { subtotal: c.subtotal, compare: c.compare, saleOff: c.saleOff, saleLabel: `${saleWindow().label} discount (${salePct()}% off)`, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
     };
     try { sessionStorage.setItem('pt-order', JSON.stringify(order)); } catch { /* ignore */ }
     try { localStorage.setItem('pt-last-order', JSON.stringify(order)); } catch { /* ignore */ }
@@ -165,6 +167,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => placeOrder('Credit card'), 900);
   });
   form.querySelectorAll('[data-express]').forEach((b) => b.addEventListener('click', () => placeOrder(b.dataset.express)));
+
+  const cdIds = { name: 'co-sale-name', d: 'co-cd-d', h: 'co-cd-h', m: 'co-cd-m', s: 'co-cd-s' };
+  $('co-sale-pct').textContent = `${salePct()}% off`;
+  renderCountdown(cdIds); setInterval(() => renderCountdown(cdIds), 1000);
 
   renderShipping();
   renderSummary();

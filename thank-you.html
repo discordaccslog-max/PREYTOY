@@ -54,11 +54,12 @@
         <section class="ty-card" aria-labelledby="ty-sum">
           <h2 id="ty-sum">Order summary</h2>
           <ul class="sum-lines">
-            ${o.lines.map((l) => `<li class="sum-line"><span class="sum-thumb"><img src="${l.img}-480.webp" alt="" width="64" height="64"><span class="sum-qty">${l.qty}</span></span><span class="sum-name"><strong>${STORE.product.title}</strong><small>${l.name}</small></span><span class="sum-price">${money(l.price)}</span></li>`).join('')}
+            ${o.lines.map((l) => `<li class="sum-line"><span class="sum-thumb"><img src="${l.img}-480.webp" alt="" width="64" height="64"><span class="sum-qty">${l.qty}</span></span><span class="sum-name"><strong>${STORE.product.title}</strong><small>${l.name}</small></span><span class="sum-price"><s>${money(l.qty * STORE.product.compareAt)}</s>${money(l.price)}</span></li>`).join('')}
             ${o.addons.map((x) => `<li class="sum-line"><span class="sum-thumb sum-thumb-ico">${icon('shield-check')}</span><span class="sum-name"><strong>${x.name}</strong></span><span class="sum-price">${money(x.price)}</span></li>`).join('')}
           </ul>
           <dl class="sum-totals">
-            <div><dt>Subtotal</dt><dd>${money(T.subtotal + o.addons.reduce((n, x) => n + x.price, 0))}</dd></div>
+            <div><dt>Subtotal</dt><dd>${money((T.compare || T.subtotal) + o.addons.reduce((n, x) => n + x.price, 0))}</dd></div>
+            ${T.saleOff ? `<div class="save"><dt>${T.saleLabel}</dt><dd>−${money(T.saleOff)}</dd></div>` : ''}
             ${T.codeOff ? `<div class="save"><dt>Discount · ${T.code}</dt><dd>−${money(T.codeOff)}</dd></div>` : ''}
             <div><dt>Shipping · ${o.ship.name}</dt><dd>${T.ship ? money(T.ship) : 'Free'}</dd></div>
             <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(T.total)}</dd></div>
