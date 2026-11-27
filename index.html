@@ -68,12 +68,14 @@
             <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="color-label"></div>
           </div>
 
-          <div class="bundle-head">Bundle &amp; save</div>
-          <fieldset class="bundles" id="bundles" style="border:0;padding:0;margin:0">
-            <legend class="sr-only">Choose a bundle</legend>
-          </fieldset>
-
-          <button class="btn btn-primary btn-lg atc" id="atc"><i data-icon="bag"></i><span id="atc-label">Add to cart</span></button>
+          <div class="buy-row">
+            <div class="qty qty-lg" id="qty-picker" role="group" aria-label="Quantity">
+              <button type="button" id="qty-minus" data-step="-1" aria-label="Decrease quantity"><i data-icon="minus"></i></button>
+              <span id="qty-value" aria-live="polite">1</span>
+              <button type="button" id="qty-plus" data-step="1" aria-label="Increase quantity"><i data-icon="plus"></i></button>
+            </div>
+            <button class="btn btn-primary btn-lg atc" id="atc"><i data-icon="bag"></i><span id="atc-label">Add to cart</span></button>
+          </div>
 
           <!-- Reassurance + delivery (circled) -->
           <div class="assure">
@@ -109,7 +111,7 @@
             <li><i data-icon="check"></i>Projects squirrels popping out of glowing holes</li>
             <li><i data-icon="check"></i>Your dog stalks, pounces and tries to catch them</li>
             <li><i data-icon="check"></i>It's all light – nothing to chew, swallow or lose</li>
-            <li><i data-icon="check"></i>Orange, Red or Blue – mix and match in a bundle</li>
+            <li><i data-icon="check"></i>Orange, Red or Blue – each glows in its own color</li>
           </ul>
 
           <div class="accordion">

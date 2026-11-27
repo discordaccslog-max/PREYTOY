@@ -59,13 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- totals (single source for summary, pay button, order) ---- */
   function calc() {
     const t = Cart.totals();
-    const full = round2(t.qty * P.price);
-    const bundleOff = round2(full - t.subtotal);
     const codeOff = co.code ? Math.min(STORE.discountCodes[co.code], t.subtotal) : 0;
     const ship = methods.find((m) => m.id === co.ship).price;
     const total = round2(t.subtotal + t.addonTotal - codeOff + ship);
     const saved = round2(t.compare - t.subtotal + codeOff);
-    return { ...t, full, bundleOff, codeOff, ship, total, saved };
+    return { ...t, codeOff, ship, total, saved };
   }
 
   function renderSummary() {
@@ -83,8 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </li>`).join('');
     const items = `${c.qty} item${c.qty === 1 ? '' : 's'}`;
     $('sum-totals').innerHTML = `
-      <div><dt>Subtotal · ${items}</dt><dd>${money(c.full + c.addonTotal)}</dd></div>
-      ${c.bundleOff ? `<div class="save"><dt>Bundle discount (${Math.round(c.tier * 100)}% off)</dt><dd>−${money(c.bundleOff)}</dd></div>` : ''}
+      <div><dt>Subtotal · ${items}</dt><dd>${money(c.subtotal + c.addonTotal)}</dd></div>
       ${c.codeOff ? `<div class="save"><dt>Discount · ${co.code} <button type="button" class="link-btn" id="code-remove">Remove</button></dt><dd>−${money(c.codeOff)}</dd></div>` : ''}
       <div><dt>Shipping · ${methods.find((m) => m.id === co.ship).name}</dt><dd>${c.ship ? money(c.ship) : 'Free'}</dd></div>
       <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(c.total)}</dd></div>
@@ -150,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.color(l.color).name, img: Cart.color(l.color).img, price: round2(l.qty * P.price) })),
       addons: c.addons.map((a) => ({ name: a.name, price: a.price })),
       ship: { id: m.id, name: m.name, carrier: m.carrier, price: m.price, window: Delivery.windowText(m) },
-      totals: { full: c.full, bundleOff: c.bundleOff, tier: c.tier, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
+      totals: { subtotal: c.subtotal, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
     };
     try { sessionStorage.setItem('pt-order', JSON.stringify(order)); } catch { /* ignore */ }
     try { localStorage.setItem('pt-last-order', JSON.stringify(order)); } catch { /* ignore */ }

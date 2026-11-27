@@ -58,8 +58,7 @@
             ${o.addons.map((x) => `<li class="sum-line"><span class="sum-thumb sum-thumb-ico">${icon('shield-check')}</span><span class="sum-name"><strong>${x.name}</strong></span><span class="sum-price">${money(x.price)}</span></li>`).join('')}
           </ul>
           <dl class="sum-totals">
-            <div><dt>Subtotal</dt><dd>${money(T.full + o.addons.reduce((n, x) => n + x.price, 0))}</dd></div>
-            ${T.bundleOff ? `<div class="save"><dt>Bundle discount (${Math.round(T.tier * 100)}% off)</dt><dd>−${money(T.bundleOff)}</dd></div>` : ''}
+            <div><dt>Subtotal</dt><dd>${money(T.subtotal + o.addons.reduce((n, x) => n + x.price, 0))}</dd></div>
             ${T.codeOff ? `<div class="save"><dt>Discount · ${T.code}</dt><dd>−${money(T.codeOff)}</dd></div>` : ''}
             <div><dt>Shipping · ${o.ship.name}</dt><dd>${T.ship ? money(T.ship) : 'Free'}</dd></div>
             <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(T.total)}</dd></div>

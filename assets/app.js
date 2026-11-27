@@ -21,11 +21,6 @@ const STORE = {
       { id: 'blue', name: 'Blue', hex: '#2F8EE0', img: 'img/dog-blue' },
     ],
   },
-  bundles: [
-    { qty: 1, extra: 0, label: 'Buy 1' },
-    { qty: 2, extra: 0.10, label: 'Buy 2', badge: 'Most Popular' },
-    { qty: 3, extra: 0.15, label: 'Buy 3', badge: 'Best Value' },
-  ],
   addons: [
     { id: 'protection', name: 'Shipping Protection', desc: 'Cover for your order if it is lost, stolen or damaged in transit', price: 5 },
     { id: 'warranty', name: '1-Year Warranty', desc: 'Extends fault cover from 30 days to a full year', price: 5 },
@@ -98,12 +93,11 @@ const Cart = (() => {
 
   function totals() {
     const qty = state.lines.reduce((n, l) => n + l.qty, 0);
-    const tier = qty >= 3 ? 0.15 : qty === 2 ? 0.10 : 0;
-    const subtotal = round2(qty * STORE.product.price * (1 - tier));
+    const subtotal = round2(qty * STORE.product.price);
     const compare = round2(qty * STORE.product.compareAt);
     const addons = STORE.addons.filter((a) => state.addons.includes(a.id));
     const addonTotal = addons.reduce((n, a) => n + a.price, 0);
-    return { qty, tier, subtotal, compare, addons, addonTotal };
+    return { qty, subtotal, compare, addons, addonTotal };
   }
   return {
     get state() { return state; },
@@ -169,13 +163,11 @@ const starsHTML = (n, cls = 'stars') => `<span class="${cls}" role="img" aria-la
 function renderChrome() {
   const est = Delivery.estimate();
   const P = STORE.product;
-  const best = STORE.bundles[STORE.bundles.length - 1];
-  const maxSave = Math.round((1 - round2(best.qty * P.price * (1 - best.extra)) / (best.qty * P.compareAt)) * 100);
+  const save = Math.round((1 - P.price / P.compareAt) * 100);
   const ann = [
-    `${new Date() < STORE.sale.end ? STORE.sale.name : 'Weekend'} sale – save up to ${maxSave}%`,
+    `${new Date() < STORE.sale.end ? STORE.sale.name : 'Weekend'} sale – save ${save}%`,
     'Squirrels that pop up for your dog to catch',
-    'Buy 2, save an extra 10%',
-    'Buy 3, save an extra 15%',
+    'Orange, Red or Blue',
     `Free tracked shipping – ${Delivery.windowText(STORE.shipping.standard)}`,
     `${STORE.returnsDays}-day money-back guarantee`,
   ];
@@ -270,11 +262,6 @@ function renderCartDrawer() {
   }
   const t = Cart.totals();
   const lines = Cart.state.lines;
-  const nudge = t.qty === 0 ? '' : t.qty === 1
-    ? `<p class="cart-nudge">${icon('gift')} Add 1 more and save an extra 10%</p>`
-    : t.qty === 2
-      ? `<p class="cart-nudge ok">${icon('check')} Bundle deal applied: 10% off · add 1 more for 15%</p>`
-      : `<p class="cart-nudge ok">${icon('check')} Bundle deal applied: 15% off</p>`;
   drawer.innerHTML = `
     <div class="scrim" data-close></div>
     <div class="drawer-panel">
@@ -299,11 +286,10 @@ function renderCartDrawer() {
           </li>`; }).join('')}
         </ul>
         <div class="drawer-foot">
-          ${nudge}
           <div class="addons">${STORE.addons.map((a) => `
             <label class="addon"><input type="checkbox" data-addon="${a.id}" ${Cart.state.addons.includes(a.id) ? 'checked' : ''}><span class="addon-box">${icon('check')}</span><span class="addon-text"><strong>${a.name}</strong><small>${a.desc}</small></span><span class="addon-price">+${money(a.price)}</span></label>`).join('')}
           </div>
-          <div class="cart-total"><span>Subtotal (${t.qty} item${t.qty > 1 ? 's' : ''})</span><span>${t.tier ? `<s>${money(t.compare + t.addonTotal)}</s>` : ''}<strong>${money(t.subtotal + t.addonTotal)}</strong></span></div>
+          <div class="cart-total"><span>Subtotal (${t.qty} item${t.qty > 1 ? 's' : ''})</span><span>${t.compare > t.subtotal ? `<s>${money(t.compare + t.addonTotal)}</s>` : ''}<strong>${money(t.subtotal + t.addonTotal)}</strong></span></div>
           <a class="btn btn-primary btn-block" href="checkout.html">${icon('lock')} Checkout</a>
           <p class="cart-note">${icon('truck')} Free tracked shipping (${Delivery.windowText(STORE.shipping.standard)}) · ${STORE.returnsDays}-day returns</p>
         </div>`}

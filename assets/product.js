@@ -1,4 +1,4 @@
-/* Product page: gallery, color + bundle selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
+/* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
 
 const REVIEWS = [
   { name: 'Megan R.', rating: 5, date: '2026-11-21', color: 'orange', title: 'Rainy day saver', text: "My lab refuses to go out when it's pouring so this has been a lifesaver. He stalks the little squirrels like it's his actual job lol" },
@@ -7,7 +7,7 @@ const REVIEWS = [
   { name: 'jess m.', rating: 5, date: '2026-11-09', color: 'red', photo: 'img/dog-review-2', title: 'both my dogs go nuts', text: 'bought it for the puppy but my 9 yr old collie joins in every single time i switch it on. did not expect that at all' },
   { name: 'Tom W.', rating: 5, date: '2026-11-03', color: 'blue', photo: 'img/dog-review-3', title: 'Takes the edge off my husky', text: "Ten minutes of this and she's calmer than after a walk. Not a replacement for exercise obviously, but on my late shifts it's been great." },
   { name: 'Carla D.', rating: 3, date: '2026-10-28', color: 'red', title: 'Cute, delivery ran a day late', text: 'The projector is great and my dog loves it. It arrived one day after the estimate, but the tracking was accurate the whole way. Would still buy again.' },
-  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', title: 'Bought 2, gifted 1', text: 'Did the Buy 2 deal and gave one to my sister for her corgi. Both dogs love it! Being able to pick a different color for each was a nice touch.' },
+  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', title: 'Bought one for my sister too', text: "Ordered an orange one for us and a blue one for my sister's corgi. Both dogs love it! The colors look even better when they're glowing." },
   { name: 'Marcus L.', rating: 4, date: '2026-10-16', color: 'blue', title: 'Solid, wish the cable was longer', text: 'Does exactly what it says. My only wish is a longer power cable so I could put it in the middle of the room instead of by the wall.' },
   { name: 'Hannah B.', rating: 5, date: '2026-10-09', color: 'blue', photo: 'img/dog-review-1', title: "My Jack Russell's favorite thing", text: 'He hears me pick it up and sprints to the living room. 10/10, no notes.' },
 ];
@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const initial = P.colors.find((c) => c.id === params.get('color')) || P.colors[0];
-  const state = { color: initial.id, bundle: 2, units: [initial.id, initial.id, initial.id], slide: 0 };
-  const bundlePrice = (b) => round2(b.qty * P.price * (1 - b.extra));
+  const state = { color: initial.id, qty: 1, slide: 0 };
+  const MAX_QTY = 10;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- static values from config ---- */
@@ -99,38 +99,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   function setColor(id) {
     state.color = id;
-    state.units = state.units.map(() => id);
     renderSelection();
   }
 
-  /* ---- bundles ---- */
-  function renderBundles() {
-    $('bundles').innerHTML = '<legend class="sr-only">Choose a bundle</legend>' + STORE.bundles.map((b) => `
-      <label class="bundle">
-        <input type="radio" name="bundle" value="${b.qty}" ${b.qty === state.bundle ? 'checked' : ''}>
-        ${b.badge ? `<span class="bundle-badge ${b.qty === 3 ? 'alt' : ''}">${b.badge}</span>` : ''}
-        <span class="bundle-row">
-          <span class="radio">${icon('check')}</span>
-          <span class="bundle-name"><strong>${b.label}</strong><span>${b.extra ? `Save an extra ${Math.round(b.extra * 100)}%` : `Save ${Math.round((1 - P.price / P.compareAt) * 100)}%`}</span></span>
-          <span class="bundle-price"><strong>${money(bundlePrice(b))}</strong><s>${money(b.qty * P.compareAt)}</s></span>
-        </span>
-        ${b.qty > 1 ? `<span class="bundle-colors"><p>Choose a color for each</p><span class="unit-picks">${Array.from({ length: b.qty }, (_, u) => `
-          <span class="unit-pick">#${u + 1}<span class="sel" style="--swatch:${Cart.color(state.units[u]).hex}"><i></i><select data-unit="${u}" aria-label="Color for item ${u + 1}">${P.colors.map((c) => `<option value="${c.id}" ${c.id === state.units[u] ? 'selected' : ''}>${c.name}</option>`).join('')}</select></span></span>`).join('')}</span></span>` : ''}
-      </label>`).join('');
-  }
-  $('bundles').addEventListener('change', (e) => {
-    if (e.target.name === 'bundle') { state.bundle = Number(e.target.value); renderSelection(); return; }
-    if (e.target.dataset.unit) {
-      const u = Number(e.target.dataset.unit);
-      state.units[u] = e.target.value;
-      e.target.parentElement.style.setProperty('--swatch', Cart.color(e.target.value).hex);
-      showColor(e.target.value);
-      renderSelection(false);
-    }
+  /* ---- quantity ---- */
+  $('qty-picker').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-step]'); if (!b) return;
+    state.qty = Math.min(MAX_QTY, Math.max(1, state.qty + Number(b.dataset.step)));
+    renderSelection();
   });
 
-  function renderSelection(rebuildBundles = true) {
-    if (rebuildBundles) renderBundles();
+  function renderSelection() {
     const c = Cart.color(state.color);
     $('color-name').textContent = c.name;
     $('swatches').querySelectorAll('[data-color]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.color === state.color)));
@@ -138,11 +117,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const shown = Cart.color(GALLERY[state.slide].color);
     badge.style.setProperty('--swatch', shown.hex);
     badge.querySelector('span').textContent = shown.name;
-    const b = STORE.bundles.find((x) => x.qty === state.bundle);
-    $('atc-label').textContent = `Add to cart — ${money(bundlePrice(b))}`;
-    const names = [...new Set(state.units.slice(0, b.qty).map((id) => Cart.color(id).name))].join(' / ');
-    $('sticky-title').textContent = b.qty > 1 ? `${b.label} – ${names}` : `${P.short} – ${c.name}`;
-    $('sticky-price').innerHTML = `${money(bundlePrice(b))} <s style="margin-left:4px">${money(b.qty * P.compareAt)}</s>`;
+    $('qty-value').textContent = state.qty;
+    $('qty-minus').disabled = state.qty <= 1;
+    $('qty-plus').disabled = state.qty >= MAX_QTY;
+    $('atc-label').textContent = `Add to cart — ${money(state.qty * P.price)}`;
+    $('sticky-title').textContent = `${P.short} – ${c.name}${state.qty > 1 ? ` × ${state.qty}` : ''}`;
+    $('sticky-price').innerHTML = `${money(state.qty * P.price)} <s style="margin-left:4px">${money(state.qty * P.compareAt)}</s>`;
     $('sticky-img').src = `${c.img}-480.webp`;
   }
   // keep the gallery badge in sync with the visible slide
@@ -154,12 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- add to cart ---- */
   function addSelection(btn) {
-    const b = STORE.bundles.find((x) => x.qty === state.bundle);
-    state.units.slice(0, b.qty).forEach((id) => Cart.add(id, 1));
+    Cart.add(state.color, state.qty);
     if (btn === $('atc')) {
       btn.classList.add('added');
       $('atc-label').textContent = 'Added to cart';
-      setTimeout(() => { btn.classList.remove('added'); renderSelection(false); }, 1400);
+      setTimeout(() => { btn.classList.remove('added'); renderSelection(); }, 1400);
     }
     openCart();
   }
@@ -225,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const s = STORE.shipping;
   const FAQ = [
     ['Are the squirrels real?', "No. PreyToy projects them onto the floor as light. To your dog they look like squirrels popping out of holes, which is what makes the chase so much fun, but there's nothing real to catch."],
-    ['Can I mix colors in a bundle?', 'Yes. Pick Buy 2 or Buy 3, then choose Orange, Red or Blue for each one. Mix them however you like.'],
+    ['Can I order more than one color?', 'Yes. Pick a color and add it to your cart, then pick another color and add that too. Each one ships in the same order.'],
     ["What's the difference between the colors?", 'The color of the projector and its glow: the Orange one glows orange, the Red one glows red, and the Blue one glows blue.'],
     ['Is it safe for my dog?', "The prey is all projected light, so there's nothing to chew up or swallow. Always supervise playtime, and keep the projector and its power cable out of reach of chewing."],
     ['Does it work with the lights on?', "It works best in a dim room, which is when the glowing holes and squirrels really stand out. In bright daylight they're harder to see, so most owners use it in the evening."],
