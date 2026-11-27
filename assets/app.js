@@ -35,6 +35,19 @@ const STORE = {
   sale: { name: 'Black Friday', end: new Date(2026, 10, 30, 23, 59, 59) },
 };
 
+/* ---------- reviews (carousel, featured quotes) ---------- */
+const REVIEWS = [
+  { name: 'Megan R.', rating: 5, date: '2026-11-21', color: 'orange', featured: true, title: 'Rainy day saver', text: "My lab refuses to go out when it's pouring, so this has been a lifesaver. He stalks the little squirrels like it's his actual job lol" },
+  { name: 'Daniel K.', rating: 5, date: '2026-11-18', color: 'orange', cartQuote: true, photo: 'img/dog-review-4', title: 'Better than another squeaky toy', text: 'We have a whole basket of toys he ignores. This one he actually cares about. Watching him tilt his head at the floor is the best part of my evening.' },
+  { name: 'Priya S.', rating: 4, date: '2026-11-15', color: 'red', title: 'Great, just needs a dark room', text: 'Works really well once the lights are low. In a bright room the squirrels are hard to see, so we use it after dinner. Our beagle is obsessed.' },
+  { name: 'jess m.', rating: 5, date: '2026-11-09', color: 'red', photo: 'img/dog-review-2', title: 'both my dogs go nuts', text: 'bought it for the puppy but my 9 yr old collie joins in every single time i switch it on. did not expect that at all' },
+  { name: 'Tom W.', rating: 5, date: '2026-11-03', color: 'blue', photo: 'img/dog-review-3', title: 'Takes the edge off my husky', text: "Ten minutes of this and she's calmer than after a walk. Not a replacement for exercise obviously, but on my late shifts it's been great." },
+  { name: 'Carla D.', rating: 3, date: '2026-10-28', color: 'red', title: 'Cute, delivery ran a day late', text: 'The projector is great and my dog loves it. It arrived one day after the estimate, but the tracking was accurate the whole way. Would still buy again.' },
+  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', title: 'Bought one for my sister too', text: "Ordered an orange one for us and a blue one for my sister's corgi. Both dogs love it! The colors look even better when they're glowing." },
+  { name: 'Marcus L.', rating: 4, date: '2026-10-16', color: 'blue', title: 'Solid, wish the cable was longer', text: 'Does exactly what it says. My only wish is a longer power cable so I could put it in the middle of the room instead of by the wall.' },
+  { name: 'Hannah B.', rating: 5, date: '2026-10-09', color: 'blue', photo: 'img/dog-review-1', title: "My Jack Russell's favorite thing", text: 'He hears me pick it up and sprints to the living room. 10/10, no notes.' },
+];
+
 /* ---------- money ---------- */
 const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 const money = (n) => '$' + round2(n).toFixed(2);
@@ -174,6 +187,7 @@ function hydrateIcons(root = document) {
 }
 
 const PAW = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="7.5" cy="13" rx="3.2" ry="4" fill="currentColor"/><ellipse cx="13" cy="7.5" rx="3.2" ry="4.2" fill="currentColor"/><ellipse cx="19.5" cy="7.5" rx="3.2" ry="4.2" fill="currentColor"/><ellipse cx="25" cy="13" rx="3.2" ry="4" fill="currentColor"/><path d="M16.2 14.5c-4.6 0-9 5.6-9 9.4 0 2.6 2.2 3.6 4.4 3.1 1.8-.4 3-1 4.6-1s2.8.6 4.6 1c2.2.5 4.4-.5 4.4-3.1 0-3.8-4.4-9.4-9-9.4Z" fill="currentColor"/></svg>';
+const SEAL = '<svg class="seal" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 2.5l3.1 2.3 3.8-.6 1.8 3.4 3.6 1.3.1 3.8 2.8 2.7-1.5 3.6 1.5 3.6-2.8 2.7-.1 3.8-3.6 1.3-1.8 3.4-3.8-.6L20 37.5l-3.1-2.3-3.8.6-1.8-3.4-3.6-1.3-.1-3.8-2.8-2.7L6.3 21 4.8 17.4l2.8-2.7.1-3.8 3.6-1.3 1.8-3.4 3.8.6z"/><g fill="currentColor" transform="translate(11.2 11.2) scale(.55)"><ellipse cx="7.5" cy="13" rx="3.2" ry="4"/><ellipse cx="13" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="19.5" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="25" cy="13" rx="3.2" ry="4"/><path d="M16.2 14.5c-4.6 0-9 5.6-9 9.4 0 2.6 2.2 3.6 4.4 3.1 1.8-.4 3-1 4.6-1s2.8.6 4.6 1c2.2.5 4.4-.5 4.4-3.1 0-3.8-4.4-9.4-9-9.4Z"/></g></svg>';
 const PAY_ICONS = ['master', 'american_express', 'apple_pay', 'google_pay', 'shopify_pay', 'discover', 'visa'];
 const PAY_NAMES = { master: 'Mastercard', american_express: 'American Express', apple_pay: 'Apple Pay', google_pay: 'Google Pay', shopify_pay: 'Shop Pay', discover: 'Discover', visa: 'Visa' };
 const payIconsHTML = (cls = 'pay-icons') => `<ul class="${cls}" aria-label="Accepted payment methods">${PAY_ICONS.map((p) => `<li><img src="img/pay/${p}.svg" alt="${PAY_NAMES[p]}" width="38" height="24"></li>`).join('')}</ul>`;
@@ -252,7 +266,22 @@ function openLayer(el, opener) {
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   };
-  const onClick = (e) => { if (e.target.closest('[data-close]')) close(); };
+  const onClick = (e) => {
+    const trigger = e.target.closest('[data-close]');
+    if (!trigger) return;
+    close();
+    // same-page anchor: scroll once the scroll lock is released
+    const a = trigger.closest('a[href*="#"]');
+    if (!a) return;
+    const url = new URL(a.href);
+    const page = (p) => p.replace(/index\.html$/, '');
+    if (page(url.pathname) !== page(location.pathname)) return;
+    const target = document.querySelector(url.hash);
+    if (!target) return;
+    e.preventDefault();
+    history.replaceState(null, '', url.hash);
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
   function close() {
     el.classList.remove('open');
     document.body.classList.remove('no-scroll');
@@ -281,36 +310,59 @@ function renderCartDrawer() {
   }
   const t = Cart.totals();
   const lines = Cart.state.lines;
+  const P = STORE.product;
+  const est = Delivery.estimate();
+  const saved = round2(t.compare - t.subtotal); // add-ons never count as savings
+  const reviewCount = STORE.reviewCount.toLocaleString('en-US');
+  const qr = REVIEWS.find((r) => r.cartQuote);
+  const quote = qr.text.match(/^(?:.*?[.!?](?:\s|$)){1,2}/)[0].trim(); // first two sentences, verbatim
   drawer.innerHTML = `
     <div class="scrim" data-close></div>
     <div class="drawer-panel">
       <div class="drawer-head"><h2>Your cart</h2><button class="icon-btn" data-close aria-label="Close cart">${icon('x')}</button></div>
       ${lines.length === 0 ? `
         <div class="cart-empty">${icon('bag')}<p>Your cart is empty</p><a class="btn btn-primary" href="index.html#buy" data-close>Shop the ${STORE.product.short}</a></div>` : `
-        <ul class="cart-lines">${lines.map((l) => { const c = Cart.color(l.color); return `
-          <li class="cart-line">
-            <a href="index.html?color=${c.id}#buy" class="cart-thumb"><img src="${c.img}-480.webp" alt="${STORE.product.short} in ${c.name}" width="72" height="72"></a>
-            <div class="cart-line-info">
-              <p class="cart-line-title">${STORE.product.short} – ${c.name}</p>
-              <div class="cart-line-row">
-                <div class="qty" role="group" aria-label="Quantity for ${c.name}">
-                  <button data-qty="${c.id}" data-d="-1" aria-label="Decrease quantity">${icon('minus')}</button>
-                  <span aria-live="polite">${l.qty}</span>
-                  <button data-qty="${c.id}" data-d="1" aria-label="Increase quantity">${icon('plus')}</button>
+        <div class="drawer-scroll">
+          <p class="cart-ship">${icon('truck')}<span>Free tracked shipping · Arrives <strong>${Delivery.range(est.standard[0], est.standard[1])}</strong></span></p>
+          <ul class="cart-lines">${lines.map((l) => { const c = Cart.color(l.color); return `
+            <li class="cart-line">
+              <a href="index.html?color=${c.id}#buy" class="cart-thumb"><img src="${c.img}-480.webp" alt="${P.short} in ${c.name}" width="72" height="72"></a>
+              <div class="cart-line-info">
+                <p class="cart-line-title">${P.short} – ${c.name}</p>
+                <div class="cart-line-row">
+                  <div class="qty" role="group" aria-label="Quantity for ${c.name}">
+                    <button data-qty="${c.id}" data-d="-1" aria-label="Decrease quantity">${icon('minus')}</button>
+                    <span aria-live="polite">${l.qty}</span>
+                    <button data-qty="${c.id}" data-d="1" aria-label="Increase quantity">${icon('plus')}</button>
+                  </div>
+                  <button class="link-btn" data-remove="${c.id}">Remove</button>
                 </div>
-                <button class="link-btn" data-remove="${c.id}">Remove</button>
               </div>
+              <p class="cart-line-price">${money(l.qty * P.price)}${P.compareAt > P.price ? `<s>${money(l.qty * P.compareAt)}</s>` : ''}</p>
+            </li>`; }).join('')}
+          </ul>
+          <div class="cart-section">
+            <p class="cart-eyebrow" id="protect-label">Protect your order</p>
+            <div class="addons" role="group" aria-labelledby="protect-label">${STORE.addons.map((a) => `
+              <label class="addon"><input type="checkbox" data-addon="${a.id}" ${Cart.state.addons.includes(a.id) ? 'checked' : ''}><span class="addon-box">${icon('check')}</span><span class="addon-text"><strong>${a.name}</strong><small>${a.desc}</small></span><span class="addon-price">+${money(a.price)}</span></label>`).join('')}
             </div>
-            <p class="cart-line-price">${money(l.qty * STORE.product.price)}</p>
-          </li>`; }).join('')}
-        </ul>
-        <div class="drawer-foot">
-          <div class="addons">${STORE.addons.map((a) => `
-            <label class="addon"><input type="checkbox" data-addon="${a.id}" ${Cart.state.addons.includes(a.id) ? 'checked' : ''}><span class="addon-box">${icon('check')}</span><span class="addon-text"><strong>${a.name}</strong><small>${a.desc}</small></span><span class="addon-price">+${money(a.price)}</span></label>`).join('')}
           </div>
+          <a class="tp-card" href="index.html#reviews" data-close aria-label="Rated ${STORE.rating} out of 5 on Trustpilot from ${reviewCount} reviews. Read reviews">
+            <span class="tp-card-top"><img src="img/trustpilot/logo.svg" alt="Trustpilot" width="98" height="21"><img src="img/trustpilot/stars-4.5.svg" alt="4.5 out of 5 stars" width="96" height="18"><strong>${STORE.ratingWord}</strong></span>
+            <span class="tp-card-meta">TrustScore ${STORE.rating} | ${reviewCount} reviews</span>
+            <span class="tp-card-quote"><q>${quote}</q><span class="tp-card-by">— ${qr.name}, verified buyer ${icon('circle-check')}</span></span>
+          </a>
+          <div class="guarantee">
+            ${SEAL}
+            <p><strong>${STORE.returnsDays}-day money-back guarantee</strong><span>Not a hit with your dog? Send it back free. We email you a prepaid label.</span></p>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          ${saved > 0 ? `<p class="cart-savings">${icon('gift')} You save ${money(saved)}${new Date() < STORE.sale.end ? ` with the ${STORE.sale.name} price` : ''}</p>` : ''}
           <div class="cart-total"><span>Subtotal (${t.qty} item${t.qty > 1 ? 's' : ''})</span><span>${t.compare > t.subtotal ? `<s>${money(t.compare + t.addonTotal)}</s>` : ''}<strong>${money(t.subtotal + t.addonTotal)}</strong></span></div>
           <a class="btn btn-primary btn-block" href="checkout.html">${icon('lock')} Checkout</a>
-          <p class="cart-note">${icon('truck')} Free tracked shipping (${Delivery.windowText(STORE.shipping.standard)}) · ${STORE.returnsDays}-day returns</p>
+          ${payIconsHTML('pay-icons pay-icons-xs')}
+          <p class="cart-secure">${icon('lock')} Secure, encrypted checkout</p>
         </div>`}
     </div>`;
   drawer.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {

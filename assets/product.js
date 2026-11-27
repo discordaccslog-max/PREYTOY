@@ -1,17 +1,5 @@
 /* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
 
-const REVIEWS = [
-  { name: 'Megan R.', rating: 5, date: '2026-11-21', color: 'orange', featured: true, title: 'Rainy day saver', text: "My lab refuses to go out when it's pouring, so this has been a lifesaver. He stalks the little squirrels like it's his actual job lol" },
-  { name: 'Daniel K.', rating: 5, date: '2026-11-18', color: 'orange', photo: 'img/dog-review-4', title: 'Better than another squeaky toy', text: 'We have a whole basket of toys he ignores. This one he actually cares about. Watching him tilt his head at the floor is the best part of my evening.' },
-  { name: 'Priya S.', rating: 4, date: '2026-11-15', color: 'red', title: 'Great, just needs a dark room', text: 'Works really well once the lights are low. In a bright room the squirrels are hard to see, so we use it after dinner. Our beagle is obsessed.' },
-  { name: 'jess m.', rating: 5, date: '2026-11-09', color: 'red', photo: 'img/dog-review-2', title: 'both my dogs go nuts', text: 'bought it for the puppy but my 9 yr old collie joins in every single time i switch it on. did not expect that at all' },
-  { name: 'Tom W.', rating: 5, date: '2026-11-03', color: 'blue', photo: 'img/dog-review-3', title: 'Takes the edge off my husky', text: "Ten minutes of this and she's calmer than after a walk. Not a replacement for exercise obviously, but on my late shifts it's been great." },
-  { name: 'Carla D.', rating: 3, date: '2026-10-28', color: 'red', title: 'Cute, delivery ran a day late', text: 'The projector is great and my dog loves it. It arrived one day after the estimate, but the tracking was accurate the whole way. Would still buy again.' },
-  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', title: 'Bought one for my sister too', text: "Ordered an orange one for us and a blue one for my sister's corgi. Both dogs love it! The colors look even better when they're glowing." },
-  { name: 'Marcus L.', rating: 4, date: '2026-10-16', color: 'blue', title: 'Solid, wish the cable was longer', text: 'Does exactly what it says. My only wish is a longer power cable so I could put it in the middle of the room instead of by the wall.' },
-  { name: 'Hannah B.', rating: 5, date: '2026-10-09', color: 'blue', photo: 'img/dog-review-1', title: "My Jack Russell's favorite thing", text: 'He hears me pick it up and sprints to the living room. 10/10, no notes.' },
-];
-
 const GALLERY = [
   { src: 'img/dog-orange', alt: 'PreyToy projector in Orange, a puppy-paw shape with floppy ears on a white base', color: 'orange' },
   { src: 'img/dog-red', alt: 'PreyToy projector in Red', color: 'red' },

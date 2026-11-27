@@ -102,7 +102,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mobile-nav-panel > a { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 17px; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .drawer-head h2 { font-size: 20px; }
-.cart-lines { flex: 1; overflow-y: auto; padding: 8px 20px; }
+.drawer-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 20px; }
+.cart-ship { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--ok-bg); color: var(--ok); font-size: 13.5px; font-weight: 500; }
+.cart-ship .ico { width: 17px; height: 17px; }
+.cart-ship strong { font-weight: 700; }
+.cart-lines { padding: 4px 20px; }
+.cart-section { padding: 16px 20px 0; display: grid; gap: 8px; }
+.cart-eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tp-card { display: grid; gap: 6px; margin: 18px 20px 0; padding: 16px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color .2s, transform .2s var(--ease), box-shadow .2s; }
+.tp-card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: reduce) { .tp-card:hover { transform: none; } }
+.tp-card-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tp-card-top img { flex: none; }
+.tp-card-top strong { font-size: 15px; }
+.tp-card-meta { font-size: 13px; color: var(--muted); }
+.tp-card-quote { display: grid; gap: 4px; margin-top: 4px; font-size: 14.5px; line-height: 1.45; }
+.tp-card-quote q { font-style: italic; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-card-by { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.tp-card-by .ico { width: 14px; height: 14px; color: var(--ok); stroke-width: 2.5; }
+.guarantee { display: flex; align-items: flex-start; gap: 14px; margin: 18px 20px 0; }
+.guarantee .seal { width: 40px; height: 40px; flex: none; color: var(--accent-ink); }
+.guarantee p { display: grid; gap: 2px; font-size: 13.5px; line-height: 1.4; }
+.guarantee strong { font-size: 15px; }
+.guarantee span { color: var(--muted); }
 .cart-line { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .cart-thumb img { border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--line); }
 .cart-line-title { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
@@ -113,7 +135,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .qty button:hover { background: var(--bg-soft); }
 .qty .ico { width: 16px; height: 16px; }
 .qty span { min-width: 28px; text-align: center; font-weight: 600; font-size: 14px; }
-.drawer-foot { border-top: 1px solid var(--line); padding: 14px 20px 18px; display: grid; gap: 12px; background: #fff; }
+.drawer-foot { border-top: 1px solid var(--line); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; background: #fff; box-shadow: 0 -6px 18px rgba(20, 20, 20, .04); }
+.cart-savings { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ok); }
+.cart-savings .ico { width: 16px; height: 16px; }
+.cart-line-price { display: grid; justify-items: end; line-height: 1.3; }
+.cart-line-price s { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.pay-icons-xs { gap: 4px; }
+.pay-icons-xs li { width: 38px; height: 24px; border-radius: 4px; }
+.pay-icons-xs img { width: 30px; height: 19px; }
+.cart-secure { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: -2px; }
+.cart-secure .ico { width: 13px; height: 13px; }
 .addons { display: grid; gap: 8px; }
 .addon { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; transition: border-color .2s; }
 .addon:hover { border-color: var(--line-strong); }
@@ -130,8 +161,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
 .cart-total s { color: var(--muted); font-weight: 400; margin-right: 8px; font-size: 14px; }
 .cart-total strong { font-size: 18px; }
-.cart-note { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
-.cart-note .ico { width: 15px; height: 15px; }
 .cart-empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; color: var(--muted); }
 .cart-empty > .ico { width: 44px; height: 44px; stroke-width: 1.5; }
 
@@ -288,6 +317,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- sections ---------- */
 .section { padding: 80px 0; }
+main section[id] { scroll-margin-top: 72px; }
 .section-soft { background: var(--bg-soft); }
 .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; display: grid; gap: 10px; }
 .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
@@ -482,4 +512,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (hover: none) {
   .step:hover { transform: none; }
   .step:hover .step-img img, .card:hover .card-img img { transform: none; }
+}
+
+/* cart drawer, phones (after base drawer rules so these win) */
+@media (max-width: 600px) {
+  .drawer-panel { width: 100%; }
+  .drawer-head { padding: 8px 16px 8px 20px; }
+  .cart-ship { padding: 8px 20px; }
+  .cart-line { padding: 10px 0; }
+  .cart-section { padding-top: 12px; }
+  .addon { padding: 8px 12px; }
+  .tp-card { margin-top: 12px; padding: 13px 14px; gap: 4px; }
+  .guarantee { margin-top: 14px; }
+  .drawer-scroll { padding-bottom: 14px; }
+  .drawer-foot { gap: 8px; padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }
