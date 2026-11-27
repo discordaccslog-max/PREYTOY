@@ -85,9 +85,13 @@ document.addEventListener('DOMContentLoaded', () => {
       ${c.saleOff ? `<div class="save"><dt>${saleWindow().label} discount (${salePct()}% off)</dt><dd>−${money(c.saleOff)}</dd></div>` : ''}
       ${c.codeOff ? `<div class="save"><dt>Discount · ${co.code} <button type="button" class="link-btn" id="code-remove">Remove</button></dt><dd>−${money(c.codeOff)}</dd></div>` : ''}
       <div><dt>Shipping · ${methods.find((m) => m.id === co.ship).name}</dt><dd>${c.ship ? money(c.ship) : 'Free'}</dd></div>
+      <div class="sum-arrive"><dt>${icon('truck')}<span class="sr-only">Estimated arrival</span></dt><dd>Arrives ${Delivery.range(...arrival(methods.find((m) => m.id === co.ship)), Delivery.fmtLong)}</dd></div>
       <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(c.total)}</dd></div>
       ${c.saved > 0 ? `<div class="saved"><dt>${icon('gift')} Total savings</dt><dd>${money(c.saved)}</dd></div>` : ''}`;
     $('toggle-total').textContent = money(c.total);
+    $('toggle-save').hidden = !(c.saleOff > 0);
+    $('toggle-save').textContent = `You save ${money(c.saleOff)}`;
+    fitSticky();
     $('pay-label').textContent = `Pay ${money(c.total)}`;
     $('code-remove')?.addEventListener('click', () => { co.code = null; $('discount-msg').textContent = ''; renderSummary(); });
   }
@@ -166,6 +170,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => placeOrder('Credit card'), 900);
   });
   form.querySelectorAll('[data-express]').forEach((b) => b.addEventListener('click', () => placeOrder(b.dataset.express)));
+
+  /* ---- trust content in the summary + above Pay ---- */
+  $('sum-trust').innerHTML = `
+    ${guaranteeHTML()}
+    ${tpCardHTML(REVIEWS.find((r) => r.checkoutQuote), 'target="_blank" rel="noopener"', 'tp-card-white')}
+    <p class="sum-support">${icon('chat')}<span>Questions? <a href="mailto:${STORE.email}">${STORE.email}</a> · we reply within ${replyText()}</span></p>`;
+  $('co-tp-row').innerHTML = `${tpLogosHTML(84)}<span>${STORE.rating} · ${reviewCountText()} reviews</span>`;
+  $('co-tp-row').setAttribute('aria-label', `Rated ${STORE.rating} out of 5 on Trustpilot from ${reviewCountText()} reviews. Opens reviews in a new tab`);
+
+  // keep the summary sticky, but never cut off its bottom when it is taller than the window
+  const inner = document.querySelector('.co-summary-inner');
+  function fitSticky() { inner.style.top = `${Math.min(24, innerHeight - inner.offsetHeight - 24)}px`; }
+  window.addEventListener('resize', fitSticky);
 
   const cdIds = { name: 'co-sale-name', d: 'co-cd-d', h: 'co-cd-h', m: 'co-cd-m', s: 'co-cd-s' };
   $('co-sale-pct').textContent = `${salePct()}% off`;

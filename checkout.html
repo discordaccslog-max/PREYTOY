@@ -27,7 +27,7 @@
   <button class="co-summary-toggle" id="summary-toggle" aria-expanded="false" aria-controls="co-summary">
     <span class="co-wrap co-summary-toggle-inner">
       <span><span id="toggle-text">Show order summary</span><i data-icon="chevron-down"></i></span>
-      <strong id="toggle-total">$0.00</strong>
+      <span class="toggle-totals"><strong id="toggle-total">$0.00</strong><small id="toggle-save" hidden></small></span>
     </span>
   </button>
 
@@ -66,7 +66,7 @@
 
           <section class="co-section" aria-labelledby="h-contact">
             <div class="co-section-head"><h2 id="h-contact">Contact</h2></div>
-            <div class="fl"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Email</label><p class="fl-err">Enter a valid email address</p></div>
+            <div class="fl"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="email-hint"><label for="email">Email</label><p class="fl-err">Enter a valid email address</p><p class="fl-hint" id="email-hint">We'll send your order confirmation and tracking here.</p></div>
             <label class="check"><input type="checkbox" name="news" checked><span class="check-box"><i data-icon="check"></i></span>Email me with news and offers</label>
           </section>
 
@@ -113,6 +113,7 @@
             <div><i data-icon="returns"></i><span><strong id="assure-returns">Free 30-day returns</strong>Full refund if it's not a hit</span></div>
             <div><i data-icon="truck"></i><span><strong id="assure-ship">Arrives Dec 2 – Dec 4</strong>Tracking number provided</span></div>
           </div>
+          <a class="co-tp-row" id="co-tp-row" href="index.html#reviews" target="_blank" rel="noopener"></a>
 
           <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><i data-icon="lock"></i><span id="pay-label">Pay now</span></button>
 
@@ -130,6 +131,7 @@
         </form>
         <p class="discount-msg" id="discount-msg" role="status"></p>
         <dl class="sum-totals" id="sum-totals"></dl>
+        <div class="sum-trust" id="sum-trust"></div>
       </div>
     </aside>
   </main>

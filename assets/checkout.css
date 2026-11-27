@@ -181,3 +181,35 @@
 .ty-grid p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
 .ty-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 @media (max-width: 599px) { .ty-grid { grid-template-columns: 1fr; } .ty { padding: 28px 16px 64px; } .ty-actions .btn { width: 100%; } }
+
+/* field hint */
+.fl-hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.fl.invalid .fl-hint { display: none; }
+
+/* arrival line under shipping */
+.sum-totals .sum-arrive { justify-content: flex-start; gap: 8px; margin-top: -4px; color: var(--muted); font-size: 13px; }
+.sum-totals .sum-arrive dt { color: var(--muted); }
+.sum-totals .sum-arrive dd { font-weight: 500; white-space: normal; }
+.sum-totals .sum-arrive .ico { width: 15px; height: 15px; }
+
+/* trust content under the totals */
+.sum-trust { display: grid; gap: 18px; margin-top: 2px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sum-trust .guarantee { margin: 0; }
+.tp-card.tp-card-white { margin: 0; background: #fff; }
+.tp-card.tp-card-white:hover { transform: none; box-shadow: none; border-color: var(--line-strong); }
+.sum-support { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.sum-support .ico { width: 16px; height: 16px; margin-top: 2px; flex: none; }
+.sum-support a { color: var(--ink); font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+/* collapsed mobile bar: savings under total */
+.co-summary-toggle-inner > .toggle-totals { display: grid; justify-items: end; gap: 0; line-height: 1.15; color: var(--ink); }
+.toggle-totals small { font-size: 12px; font-weight: 600; color: var(--ok); margin-top: 2px; }
+
+/* compact Trustpilot row above Pay (mobile only) */
+.co-tp-row { display: none; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; margin: -6px 0 14px; text-decoration: none; font-size: 13.5px; color: var(--muted); }
+.co-tp-row img { flex: none; }
+.co-tp-row span { font-weight: 600; color: var(--ink); }
+@media (max-width: 899px) {
+  .co-tp-row { display: flex; }
+  .co-summary-toggle-inner { height: 60px; }
+}

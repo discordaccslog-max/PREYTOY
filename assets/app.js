@@ -9,6 +9,7 @@ const STORE = {
   ratingWord: 'Excellent',
   reviewCount: 2148,
   returnsDays: 30,
+  supportReplyDays: 1,
   product: {
     id: 'preytoy-3d-dog-projector',
     title: 'PawGlow 3D Dog Projector',
@@ -44,7 +45,7 @@ const REVIEWS = [
   { name: 'jess m.', rating: 5, date: '2026-11-09', color: 'red', photo: 'img/dog-review-2', title: 'both my dogs go nuts', text: 'bought it for the puppy but my 9 yr old collie joins in every single time i switch it on. did not expect that at all' },
   { name: 'Tom W.', rating: 5, date: '2026-11-03', color: 'blue', photo: 'img/dog-review-3', title: 'Takes the edge off my husky', text: "Ten minutes of this and she's calmer than after a walk. Not a replacement for exercise obviously, but on my late shifts it's been great." },
   { name: 'Carla D.', rating: 3, date: '2026-10-28', color: 'red', title: 'Cute, delivery ran a day late', text: 'The projector is great and my dog loves it. It arrived one day after the estimate, but the tracking was accurate the whole way. Would still buy again.' },
-  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', title: 'Bought one for my sister too', text: "Ordered an orange one for us and a blue one for my sister's corgi. Both dogs love it! The colors look even better when they're glowing." },
+  { name: 'Ashley P.', rating: 5, date: '2026-10-22', color: 'orange', checkoutQuote: true, title: 'Bought one for my sister too', text: "Ordered an orange one for us and a blue one for my sister's corgi. Both dogs love it! The colors look even better when they're glowing." },
   { name: 'Marcus L.', rating: 4, date: '2026-10-16', color: 'blue', title: 'Solid, wish the cable was longer', text: 'Does exactly what it says. My only wish is a longer power cable so I could put it in the middle of the room instead of by the wall.' },
   { name: 'Hannah B.', rating: 5, date: '2026-10-09', color: 'blue', photo: 'img/dog-review-1', title: "My Jack Russell's favorite thing", text: 'He hears me pick it up and sprints to the living room. 10/10, no notes.' },
 ];
@@ -191,6 +192,20 @@ const PAW = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><elli
 const SEAL = '<svg class="seal" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 2.5l3.1 2.3 3.8-.6 1.8 3.4 3.6 1.3.1 3.8 2.8 2.7-1.5 3.6 1.5 3.6-2.8 2.7-.1 3.8-3.6 1.3-1.8 3.4-3.8-.6L20 37.5l-3.1-2.3-3.8.6-1.8-3.4-3.6-1.3-.1-3.8-2.8-2.7L6.3 21 4.8 17.4l2.8-2.7.1-3.8 3.6-1.3 1.8-3.4 3.8.6z"/><g fill="currentColor" transform="translate(11.2 11.2) scale(.55)"><ellipse cx="7.5" cy="13" rx="3.2" ry="4"/><ellipse cx="13" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="19.5" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="25" cy="13" rx="3.2" ry="4"/><path d="M16.2 14.5c-4.6 0-9 5.6-9 9.4 0 2.6 2.2 3.6 4.4 3.1 1.8-.4 3-1 4.6-1s2.8.6 4.6 1c2.2.5 4.4-.5 4.4-3.1 0-3.8-4.4-9.4-9-9.4Z"/></g></svg>';
 const logoHTML = () => `${PAW}<span class="logo-word">${STORE.wordmark[0]}<span class="logo-suffix">${STORE.wordmark[1]}</span></span>`;
 const logoLink = (attrs = '') => `<a class="logo" href="index.html" aria-label="${STORE.name} home"${attrs}>${logoHTML()}</a>`;
+/* ---------- shared trust blocks (cart drawer + checkout) ---------- */
+const reviewCountText = () => STORE.reviewCount.toLocaleString('en-US');
+const quoteOf = (r, n = 2) => r.text.match(new RegExp(`^(?:.*?[.!?](?:\\s|$)){1,${n}}`))[0].trim(); // first n sentences, verbatim
+const tpLogosHTML = (logoW = 98) => `<img src="img/trustpilot/logo.svg" alt="Trustpilot" width="${logoW}" height="${Math.round(logoW * 21 / 98)}"><img src="img/trustpilot/stars-4.5.svg" alt="4.5 out of 5 stars" width="${Math.round(logoW * 96 / 98)}" height="${Math.round(logoW * 18 / 98)}">`;
+function tpCardHTML(review, attrs = '', cls = '') {
+  return `<a class="tp-card ${cls}" href="index.html#reviews" ${attrs} aria-label="Rated ${STORE.rating} out of 5 on Trustpilot from ${reviewCountText()} reviews. Read reviews">
+    <span class="tp-card-top">${tpLogosHTML()}<strong>${STORE.ratingWord}</strong></span>
+    <span class="tp-card-meta">TrustScore ${STORE.rating} | ${reviewCountText()} reviews</span>
+    <span class="tp-card-quote"><q>${quoteOf(review)}</q><span class="tp-card-by">— ${review.name}, verified buyer ${icon('circle-check')}</span></span>
+  </a>`;
+}
+const guaranteeHTML = () => `<div class="guarantee">${SEAL}<p><strong>${STORE.returnsDays}-day money-back guarantee</strong><span>Not a hit with your dog? Send it back free. We email you a prepaid label.</span></p></div>`;
+const replyText = () => `${STORE.supportReplyDays} business day${STORE.supportReplyDays === 1 ? '' : 's'}`;
+
 const PAY_ICONS = ['master', 'american_express', 'apple_pay', 'google_pay', 'shopify_pay', 'discover', 'visa'];
 const PAY_NAMES = { master: 'Mastercard', american_express: 'American Express', apple_pay: 'Apple Pay', google_pay: 'Google Pay', shopify_pay: 'Shop Pay', discover: 'Discover', visa: 'Visa' };
 const payIconsHTML = (cls = 'pay-icons') => `<ul class="${cls}" aria-label="Accepted payment methods">${PAY_ICONS.map((p) => `<li><img src="img/pay/${p}.svg" alt="${PAY_NAMES[p]}" width="38" height="24"></li>`).join('')}</ul>`;
@@ -316,9 +331,6 @@ function renderCartDrawer() {
   const P = STORE.product;
   const est = Delivery.estimate();
   const saved = round2(t.compare - t.subtotal); // add-ons never count as savings
-  const reviewCount = STORE.reviewCount.toLocaleString('en-US');
-  const qr = REVIEWS.find((r) => r.cartQuote);
-  const quote = qr.text.match(/^(?:.*?[.!?](?:\s|$)){1,2}/)[0].trim(); // first two sentences, verbatim
   drawer.innerHTML = `
     <div class="scrim" data-close></div>
     <div class="drawer-panel">
@@ -350,15 +362,8 @@ function renderCartDrawer() {
               <label class="addon"><input type="checkbox" data-addon="${a.id}" ${Cart.state.addons.includes(a.id) ? 'checked' : ''}><span class="addon-box">${icon('check')}</span><span class="addon-text"><strong>${a.name}</strong><small>${a.desc}</small></span><span class="addon-price">+${money(a.price)}</span></label>`).join('')}
             </div>
           </div>
-          <a class="tp-card" href="index.html#reviews" data-close aria-label="Rated ${STORE.rating} out of 5 on Trustpilot from ${reviewCount} reviews. Read reviews">
-            <span class="tp-card-top"><img src="img/trustpilot/logo.svg" alt="Trustpilot" width="98" height="21"><img src="img/trustpilot/stars-4.5.svg" alt="4.5 out of 5 stars" width="96" height="18"><strong>${STORE.ratingWord}</strong></span>
-            <span class="tp-card-meta">TrustScore ${STORE.rating} | ${reviewCount} reviews</span>
-            <span class="tp-card-quote"><q>${quote}</q><span class="tp-card-by">— ${qr.name}, verified buyer ${icon('circle-check')}</span></span>
-          </a>
-          <div class="guarantee">
-            ${SEAL}
-            <p><strong>${STORE.returnsDays}-day money-back guarantee</strong><span>Not a hit with your dog? Send it back free. We email you a prepaid label.</span></p>
-          </div>
+          ${tpCardHTML(REVIEWS.find((r) => r.cartQuote), 'data-close')}
+          ${guaranteeHTML()}
         </div>
         <div class="drawer-foot">
           ${saved > 0 ? `<p class="cart-savings">${icon('gift')} You save ${money(saved)}${new Date() < STORE.sale.end ? ` with the ${STORE.sale.name} price` : ''}</p>` : ''}
