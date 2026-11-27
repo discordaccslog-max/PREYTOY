@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreyToy 3D Dog Projector – A Squirrel Hunt for Your Dog</title>
+  <meta name="description" content="PreyToy projects squirrels popping out of glowing holes across your floor for your dog to stalk, chase and pounce on. Nothing to chew, swallow or lose.">
+  <meta property="og:title" content="PreyToy 3D Dog Projector">
+  <meta property="og:description" content="A squirrel hunt for your dog. Nothing to chew, swallow or lose.">
+  <meta property="og:image" content="img/dog-life-orange.webp">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/dog-orange.webp">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/product.js" defer></script>
+</head>
+<body class="has-sticky">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- ================= PRODUCT ================= -->
+    <section class="product" id="buy" aria-label="Product">
+      <div class="container product-grid">
+        <div class="gallery">
+          <div class="gallery-main">
+            <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Product images, swipe or use the arrows"></div>
+            <span class="gallery-badge" id="gallery-badge"><i></i><span>Orange</span></span>
+            <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous image"><i data-icon="chevron-left"></i></button>
+            <button class="gallery-nav next" id="gallery-next" aria-label="Next image"><i data-icon="chevron-right"></i></button>
+            <div class="gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+          </div>
+          <div class="thumbs" id="thumbs" aria-label="Choose image"></div>
+        </div>
+
+        <div class="buy">
+          <!-- Trustpilot (circled) -->
+          <a class="tp-row" href="#reviews" id="tp-row" aria-label="Rated 4.7 out of 5 on Trustpilot. Read reviews">
+            <span class="tp-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b67a" d="M12 1.5l2.47 7.6h8l-6.47 4.7 2.47 7.6L12 16.7l-6.47 4.7 2.47-7.6L1.53 9.1h8z"/></svg>Trustpilot</span>
+            <span class="tp-stars" id="tp-stars" aria-hidden="true"></span>
+            <span class="tp-score"><strong id="tp-word">Excellent</strong> · <span id="tp-num">4.7</span> / 5</span>
+          </a>
+
+          <h1 class="product-title" id="product-title">PreyToy 3D Dog Projector</h1>
+          <p class="tagline">A squirrel hunt for your dog, right on your living room floor.</p>
+
+          <div class="price-row">
+            <span class="price" id="price">$44.99<small>USD</small></span>
+            <span class="compare" id="compare">$64.99</span>
+            <span class="pill pill-sale" id="save-pill">Save 31%</span>
+          </div>
+
+          <div class="countdown" id="countdown" role="timer" aria-live="off">
+            <div class="countdown-label"><strong id="sale-name">Black Friday sale live</strong><span id="sale-ends">Ends Nov 30</span></div>
+            <div class="countdown-units">
+              <div><b id="cd-d">00</b><small>Days</small></div>
+              <div><b id="cd-h">00</b><small>Hrs</small></div>
+              <div><b id="cd-m">00</b><small>Mins</small></div>
+              <div><b id="cd-s">00</b><small>Secs</small></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="field-label" id="color-label">Color: <span id="color-name">Orange</span></p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="color-label"></div>
+          </div>
+
+          <div class="bundle-head">Bundle &amp; save</div>
+          <fieldset class="bundles" id="bundles" style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Choose a bundle</legend>
+          </fieldset>
+
+          <button class="btn btn-primary btn-lg atc" id="atc"><i data-icon="bag"></i><span id="atc-label">Add to cart</span></button>
+
+          <!-- Reassurance + delivery (circled) -->
+          <div class="assure">
+            <span><i data-icon="shield-check"></i>Secure Checkout</span>
+            <span><i data-icon="circle-check"></i>Shop With Confidence</span>
+          </div>
+          <div id="pay-icons"></div>
+
+          <ol class="timeline" aria-label="Estimated delivery timeline">
+            <li class="tl-step">
+              <span class="tl-icon"><i data-icon="bag-check"></i></span>
+              <span class="tl-label">Ordered</span>
+              <button class="tl-date" type="button"><span id="tl-ordered">—</span><span class="tl-tip" role="tooltip" id="tip-ordered"></span></button>
+            </li>
+            <li class="tl-step">
+              <span class="tl-icon"><i data-icon="truck"></i></span>
+              <span class="tl-label">Order Ready</span>
+              <button class="tl-date" type="button"><span id="tl-ready">—</span><span class="tl-tip" role="tooltip" id="tip-ready"></span></button>
+            </li>
+            <li class="tl-step">
+              <span class="tl-icon"><i data-icon="map-pin"></i></span>
+              <span class="tl-label">Delivered</span>
+              <button class="tl-date" type="button"><span id="tl-delivered">—</span><span class="tl-tip" role="tooltip" id="tip-delivered"></span></button>
+            </li>
+          </ol>
+
+          <div class="sooner">
+            <strong>Need it sooner?</strong>
+            <p>Select Express FedEx shipping at checkout and get it as early as <b id="express-date">—</b>.</p>
+          </div>
+
+          <ul class="benefits">
+            <li><i data-icon="check"></i>Projects squirrels popping out of glowing holes</li>
+            <li><i data-icon="check"></i>Your dog stalks, pounces and tries to catch them</li>
+            <li><i data-icon="check"></i>It's all light – nothing to chew, swallow or lose</li>
+            <li><i data-icon="check"></i>Orange, Red or Blue – mix and match in a bundle</li>
+          </ul>
+
+          <div class="accordion">
+            <details>
+              <summary>Why you'll love it<i data-icon="chevron-down"></i></summary>
+              <div class="acc-body">
+                <p>A squirrel hunt in your living room. PreyToy projects little squirrels popping out of glowing holes across the floor, with flying squirrels gliding between them. Your dog spots them, bounds over and pounces. The squirrels are just light, so the chase can go on as long as they want.</p>
+                <ul>
+                  <li><strong>3D-style squirrels</strong> – they look like they're popping out of holes</li>
+                  <li><strong>Glowing holes</strong> – rings of light spread across the floor</li>
+                  <li><strong>Nothing to chew up</strong> – the prey is all light, so there's nothing to destroy or swallow</li>
+                  <li><strong>Cute puppy design</strong> – a smiling paw with floppy ears and a little tail on its base</li>
+                  <li><strong>Three colors</strong> – Orange, Red or Blue, each glowing in its own color</li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary>What's in the box<i data-icon="chevron-down"></i></summary>
+              <div class="acc-body"><p>Each PreyToy comes with the puppy-paw projector on its base, in your chosen color, and its power cable.</p></div>
+            </details>
+            <details>
+              <summary>Shipping &amp; returns<i data-icon="chevron-down"></i></summary>
+              <div class="acc-body" id="acc-shipping"></div>
+            </details>
+          </div>
+
+          <button class="share-btn" id="share-btn" type="button"><i data-icon="share"></i><span>Share</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST STRIP ================= -->
+    <section class="trust-strip" aria-label="Why shop with us">
+      <div class="container trust-grid">
+        <div class="trust-item"><i data-icon="lock"></i><div><strong>Secure checkout</strong><span>Encrypted payments</span></div></div>
+        <div class="trust-item"><i data-icon="truck"></i><div><strong>Free tracked shipping</strong><span id="trust-ship">3–5 business days</span></div></div>
+        <div class="trust-item"><i data-icon="returns"></i><div><strong>30-day returns</strong><span>Money back if it's not a hit</span></div></div>
+        <div class="trust-item"><i data-icon="chat"></i><div><strong>Real support</strong><span>Just reply to any email</span></div></div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section-soft" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">Three steps to the chase</h2>
+          <p class="section-sub">No batteries to swap, no apps to pair. Plug it in and let your dog do the rest.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-img"><img src="img/dog-life-orange-480.webp" srcset="img/dog-life-orange-480.webp 480w, img/dog-life-orange.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" alt="Golden retriever stalking orange projected squirrels on a living room rug" width="480" height="480" loading="lazy"></div>
+            <div class="step-body"><span class="step-num">STEP 01</span><h3>Set it on the floor</h3><p>Place PreyToy on the floor and plug it in.</p></div>
+          </article>
+          <article class="step reveal reveal-d1">
+            <div class="step-img"><img src="img/dog-life-blue-480.webp" srcset="img/dog-life-blue-480.webp 480w, img/dog-life-blue.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" alt="Labrador bounding toward blue glowing holes on the carpet" width="480" height="480" loading="lazy"></div>
+            <div class="step-body"><span class="step-num">STEP 02</span><h3>Dim the lights</h3><p>Switch it on and lower the lights so the glow really pops.</p></div>
+          </article>
+          <article class="step reveal reveal-d2">
+            <div class="step-img"><img src="img/dog-life-red-480.webp" srcset="img/dog-life-red-480.webp 480w, img/dog-life-red.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" alt="German shepherd pouncing on red projected squirrels" width="480" height="480" loading="lazy"></div>
+            <div class="step-body"><span class="step-num">STEP 03</span><h3>Let the hunt begin</h3><p>Squirrels pop out of glowing holes around the room. Your dog takes it from there.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARISON ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why PreyToy</p>
+          <h2 class="section-title">Not just another dog toy</h2>
+        </div>
+        <div class="compare-table reveal">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col" class="us">PreyToy</th><th scope="col">Regular dog toy</th></tr></thead>
+            <tbody>
+              <tr><td>Projects squirrels for your dog to chase</td><td class="us"><span class="yes" aria-label="Yes"><i data-icon="check"></i></span></td><td><span class="no" aria-label="No"><i data-icon="x"></i></span></td></tr>
+              <tr><td>Turns the whole floor into the game</td><td class="us"><span class="yes" aria-label="Yes"><i data-icon="check"></i></span></td><td><span class="no" aria-label="No"><i data-icon="x"></i></span></td></tr>
+              <tr><td>Nothing to chew up, swallow or lose under the sofa</td><td class="us"><span class="yes" aria-label="Yes"><i data-icon="check"></i></span></td><td><span class="no" aria-label="No"><i data-icon="x"></i></span></td></tr>
+              <tr><td>Gets your dog moving</td><td class="us"><span class="yes" aria-label="Yes"><i data-icon="check"></i></span></td><td><span class="yes" aria-label="Yes"><i data-icon="check"></i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section section-soft" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Customer reviews</p>
+          <h2 class="section-title">What dog owners say</h2>
+          <div class="reviews-summary">
+            <span class="big-score" id="big-score">4.7</span>
+            <div class="meta">
+              <span id="summary-stars"></span>
+              <div class="avatars">
+                <ul aria-hidden="true">
+                  <li><img src="img/dog-review-1-480.webp" alt="" width="32" height="32" loading="lazy"></li>
+                  <li style="background:#c86b3c">MR</li>
+                  <li><img src="img/dog-review-4-480.webp" alt="" width="32" height="32" loading="lazy"></li>
+                  <li style="background:#3f6f9e">DK</li>
+                </ul>
+                <span id="review-count">Based on 2,148 reviews</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel" id="carousel">
+          <div class="carousel-viewport"><div class="carousel-track" id="carousel-track" aria-live="polite"></div></div>
+          <div class="carousel-controls">
+            <button class="arrow" id="rev-prev" aria-label="Previous reviews"><i data-icon="chevron-left"></i></button>
+            <span class="carousel-pos" id="rev-pos">1 / 3</span>
+            <button class="arrow" id="rev-next" aria-label="Next reviews"><i data-icon="chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">Questions? We've got you</h2>
+        </div>
+        <div class="faq accordion reveal" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="section final-cta">
+      <div class="container section-head reveal" style="margin-bottom:0">
+        <h2 class="section-title">Let the chase begin</h2>
+        <p class="section-sub">Pick your color and give your dog a squirrel hunt every evening.</p>
+        <div><a class="btn btn-primary btn-lg" href="#buy">Get yours now</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <div class="sticky-atc" id="sticky-atc" aria-hidden="true">
+    <div class="sticky-atc-inner">
+      <img id="sticky-img" src="img/dog-orange-480.webp" alt="" width="48" height="48">
+      <div class="sticky-atc-info"><strong id="sticky-title">PreyToy – Orange</strong><span id="sticky-price">$44.99</span></div>
+      <button class="btn btn-primary" id="sticky-btn" tabindex="-1">Add to cart</button>
+    </div>
+  </div>
+</body>
+</html>

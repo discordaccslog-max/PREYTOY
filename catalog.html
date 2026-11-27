@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog – PreyToy</title>
+  <meta name="description" content="Shop all PreyToy products.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="container page-head">
+      <p class="eyebrow">Catalog</p>
+      <h1>All products</h1>
+    </div>
+    <div class="container product-cards" id="cards"></div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const P = STORE.product;
+      const save = Math.round((1 - P.price / P.compareAt) * 100);
+      document.getElementById('cards').innerHTML = `
+        <a class="card reveal" href="index.html#buy">
+          <div class="card-img">
+            <span class="pill pill-sale">Save ${save}%</span>
+            <img src="img/dog-orange-480.webp" srcset="img/dog-orange-480.webp 480w, img/dog-orange.webp 1024w" sizes="(max-width: 599px) 100vw, 300px" alt="${P.title} in Orange" width="480" height="480">
+            <img class="alt" src="img/dog-life-orange-480.webp" alt="" width="480" height="480" loading="lazy">
+          </div>
+          <div class="card-meta">${starsHTML(Math.round(STORE.rating))}<span>${STORE.rating} (${STORE.reviewCount.toLocaleString('en-US')})</span></div>
+          <h2>${P.title}</h2>
+          <div class="card-dots" aria-label="Available in ${P.colors.map((c) => c.name).join(', ')}">${P.colors.map((c) => `<i style="--swatch:${c.hex}"></i>`).join('')}</div>
+          <p class="card-price">From ${money(P.price)} <s>${money(P.compareAt)}</s></p>
+        </a>`;
+    });
+  </script>
+</body>
+</html>

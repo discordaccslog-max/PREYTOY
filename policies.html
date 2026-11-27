@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policies & Contact – PreyToy</title>
+  <meta name="description" content="Shipping, returns, warranty, privacy and terms for PreyToy, plus how to reach us.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main">
+    <div class="container page-head">
+      <p class="eyebrow">Help</p>
+      <h1>Policies &amp; contact</h1>
+      <p>Everything you need to know about getting your PreyToy, and what happens if something isn't right.</p>
+    </div>
+    <div class="container policy">
+      <nav class="policy-nav" aria-label="Policy sections">
+        <a href="#shipping">Shipping</a><a href="#returns">Returns &amp; refunds</a><a href="#warranty">Warranty</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+      </nav>
+
+      <section id="shipping">
+        <h2>Shipping</h2>
+        <p>We ship to all 50 US states. Every order ships with tracking, and the estimated delivery dates on the product page and at checkout are calculated from the day you order.</p>
+        <ul>
+          <li><strong><span data-fill="std-name"></span> (<span data-fill="std-carrier"></span>):</strong> free on every order. Arrives in <span data-fill="std-window"></span>.</li>
+          <li><strong><span data-fill="exp-name"></span>:</strong> <span data-fill="exp-price"></span>. Arrives in <span data-fill="exp-window"></span>.</li>
+        </ul>
+        <p>Orders are packed and handed to the carrier within <span data-fill="processing"></span> business day. Orders placed after <span data-fill="cutoff"></span> (your local time), on weekends or on US holidays start processing the next business day. You'll get a tracking number by email as soon as your order ships.</p>
+        <p>Added Shipping Protection at checkout? If your parcel is lost, stolen or damaged in transit, reply to your order email and we'll send a replacement at no cost.</p>
+      </section>
+
+      <section id="returns">
+        <h2>Returns &amp; refunds</h2>
+        <p>Every order comes with our <strong><span data-fill="returns"></span>-day money-back guarantee</strong>. If your dog isn't a fan, return it within <span data-fill="returns"></span> days of delivery for a full refund of the product price.</p>
+        <ul>
+          <li>Reply to your order email or write to us at the address below to start a return.</li>
+          <li>We'll email you a prepaid return label, so returns are free.</li>
+          <li>Please send the projector back with its power cable, in its original packaging if you still have it.</li>
+          <li>Refunds go back to your original payment method within 5 business days of the return arriving.</li>
+        </ul>
+        <p>Express shipping fees and add-ons (Shipping Protection, 1-Year Warranty) are refunded too if you return your full order.</p>
+      </section>
+
+      <section id="warranty">
+        <h2>Warranty</h2>
+        <p>Every PreyToy is covered against faults for 30 days from delivery. If yours stops working, we'll replace it free of charge.</p>
+        <p>Added the 1-Year Warranty at checkout? Your fault cover extends to a full 12 months from delivery. It doesn't cover damage from chewing or drops.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact us</h2>
+        <p>The quickest way to reach us is to reply to any email we've sent you. You can also write to <a data-fill-email href="#"></a>. We answer every message within 1 business day, Monday to Friday.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy policy</h2>
+        <p>We only collect what we need to process and deliver your order: your name, email, shipping address and, optionally, phone number. Payments are handled by our payment provider; we never see or store your full card details.</p>
+        <p>We use your email to send order confirmations and tracking updates. If you opt in, we'll also send occasional news and offers, and you can unsubscribe at any time. We never sell your personal information.</p>
+      </section>
+
+      <section id="terms">
+        <h2>Terms of service</h2>
+        <p>By placing an order you agree to these terms. Prices are shown in US dollars and include any active discounts. Bundle discounts apply automatically based on the number of projectors in your cart. Discount codes can't be exchanged for cash.</p>
+        <p>PreyToy is a toy for supervised play. Keep the projector and its power cable out of reach of chewing, and don't shine the projector directly into eyes.</p>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const s = STORE.shipping;
+      const fill = { 'std-name': s.standard.name, 'std-carrier': s.standard.carrier, 'std-window': Delivery.windowText(s.standard), 'exp-name': s.express.name, 'exp-price': money(s.express.price), 'exp-window': Delivery.windowText(s.express), processing: s.processingDays, cutoff: cutoffLabel(), returns: STORE.returnsDays };
+      document.querySelectorAll('[data-fill]').forEach((el) => { el.textContent = fill[el.dataset.fill]; });
+      document.querySelectorAll('[data-fill-email]').forEach((el) => { el.textContent = STORE.email; el.href = `mailto:${STORE.email}`; });
+    });
+  </script>
+</body>
+</html>

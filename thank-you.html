@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed – PreyToy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/checkout.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="checkout-page">
+  <header class="co-header">
+    <div class="co-wrap co-header-inner">
+      <a class="logo" href="index.html" id="co-logo">PreyToy</a>
+    </div>
+  </header>
+  <main id="main" class="ty"></main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('co-logo').innerHTML = `${PAW}<span>${STORE.name}</span>`;
+      const main = document.getElementById('main');
+      let o = null;
+      try { o = JSON.parse(sessionStorage.getItem('pt-order')) || JSON.parse(localStorage.getItem('pt-last-order')); } catch { o = null; }
+      if (!o) {
+        main.innerHTML = `<div class="ty-card"><h1 style="font-size:26px">No recent order found</h1><p>Your cart is waiting for you in the store.</p><div><a class="btn btn-primary" href="index.html#buy">Back to the store</a></div></div>`;
+        return;
+      }
+      const placed = new Date(o.placed);
+      const est = Delivery.estimate(placed);
+      const [a, b] = o.ship.id === 'express' ? est.express : est.standard;
+      const T = o.totals;
+      main.innerHTML = `
+        <div class="ty-head">
+          <span class="ty-check">${icon('check')}</span>
+          <div><small>Order ${o.number}</small><h1>Thank you${o.first ? `, ${o.first}` : ''}!</h1></div>
+        </div>
+
+        <section class="ty-card" aria-labelledby="ty-conf">
+          <h2 id="ty-conf">Your order is confirmed</h2>
+          <p>${o.email ? `We've sent a confirmation to <strong>${o.email}</strong>. ` : ''}You'll get a tracking number by email as soon as your order ships.</p>
+          <ol class="timeline" aria-label="Delivery timeline">
+            <li class="tl-step"><span class="tl-icon">${icon('bag-check')}</span><span class="tl-label">Ordered</span><span class="tl-date" style="border:0;cursor:default">${Delivery.fmt(est.ordered)}</span></li>
+            <li class="tl-step"><span class="tl-icon">${icon('truck')}</span><span class="tl-label">Order Ready</span><span class="tl-date" style="border:0;cursor:default">${Delivery.fmt(est.ready)}</span></li>
+            <li class="tl-step"><span class="tl-icon">${icon('map-pin')}</span><span class="tl-label">Delivered</span><span class="tl-date" style="border:0;cursor:default">${Delivery.range(a, b)}</span></li>
+          </ol>
+        </section>
+
+        <section class="ty-card" aria-labelledby="ty-sum">
+          <h2 id="ty-sum">Order summary</h2>
+          <ul class="sum-lines">
+            ${o.lines.map((l) => `<li class="sum-line"><span class="sum-thumb"><img src="${l.img}-480.webp" alt="" width="64" height="64"><span class="sum-qty">${l.qty}</span></span><span class="sum-name"><strong>${STORE.product.title}</strong><small>${l.name}</small></span><span class="sum-price">${money(l.price)}</span></li>`).join('')}
+            ${o.addons.map((x) => `<li class="sum-line"><span class="sum-thumb sum-thumb-ico">${icon('shield-check')}</span><span class="sum-name"><strong>${x.name}</strong></span><span class="sum-price">${money(x.price)}</span></li>`).join('')}
+          </ul>
+          <dl class="sum-totals">
+            <div><dt>Subtotal</dt><dd>${money(T.full + o.addons.reduce((n, x) => n + x.price, 0))}</dd></div>
+            ${T.bundleOff ? `<div class="save"><dt>Bundle discount (${Math.round(T.tier * 100)}% off)</dt><dd>−${money(T.bundleOff)}</dd></div>` : ''}
+            ${T.codeOff ? `<div class="save"><dt>Discount · ${T.code}</dt><dd>−${money(T.codeOff)}</dd></div>` : ''}
+            <div><dt>Shipping · ${o.ship.name}</dt><dd>${T.ship ? money(T.ship) : 'Free'}</dd></div>
+            <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(T.total)}</dd></div>
+          </dl>
+        </section>
+
+        <section class="ty-card" aria-label="Order details">
+          <div class="ty-grid">
+            ${o.address ? `<div><h3>Shipping address</h3><p>${o.address.join('<br>')}</p></div>` : ''}
+            <div><h3>Shipping method</h3><p>${o.ship.name} (${o.ship.carrier})<br>${o.ship.window} · tracking provided</p></div>
+            <div><h3>Payment</h3><p>${o.payment} · ${money(T.total)}</p></div>
+            <div><h3>Returns</h3><p>${STORE.returnsDays}-day money-back guarantee. <a href="policies.html#returns">How returns work</a></p></div>
+          </div>
+        </section>
+
+        <div class="ty-actions">
+          <p style="font-size:14px;color:var(--muted)">Need help? <a href="policies.html#contact">Contact us</a></p>
+          <a class="btn btn-primary" href="index.html">Continue shopping</a>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

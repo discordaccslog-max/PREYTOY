@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – PreyToy</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/checkout.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/checkout.js" defer></script>
+</head>
+<body class="checkout-page">
+  <header class="co-header">
+    <div class="co-wrap co-header-inner">
+      <a class="logo" href="index.html" id="co-logo">PreyToy</a>
+      <a class="co-cart-link" href="index.html" aria-label="Back to store"><i data-icon="bag"></i></a>
+    </div>
+  </header>
+
+  <!-- mobile summary toggle -->
+  <button class="co-summary-toggle" id="summary-toggle" aria-expanded="false" aria-controls="co-summary">
+    <span class="co-wrap co-summary-toggle-inner">
+      <span><span id="toggle-text">Show order summary</span><i data-icon="chevron-down"></i></span>
+      <strong id="toggle-total">$0.00</strong>
+    </span>
+  </button>
+
+  <main class="co-grid" id="main">
+    <div class="co-main">
+      <div class="co-main-inner">
+        <div id="co-empty" class="co-empty" hidden>
+          <h1>Your cart is empty</h1>
+          <p>Add a PreyToy to your cart to check out.</p>
+          <a class="btn btn-primary" href="index.html#buy">Shop now</a>
+        </div>
+
+        <form id="co-form" novalidate>
+          <section class="co-express" aria-label="Express checkout">
+            <p class="co-express-title">Express checkout</p>
+            <div class="co-express-btns">
+              <button type="button" class="xbtn xbtn-shop" data-express="Shop Pay" aria-label="Pay with Shop Pay"><span>shop</span><b>Pay</b></button>
+              <button type="button" class="xbtn xbtn-apple" data-express="Apple Pay" aria-label="Pay with Apple Pay"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="#fff" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 1.9 5.8 1 7.4c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 1.9 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.9-4.6zM11.5 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><b>Pay</b></button>
+              <button type="button" class="xbtn xbtn-google" data-express="Google Pay" aria-label="Pay with Google Pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg><b>Pay</b></button>
+            </div>
+            <div class="co-or"><span>OR</span></div>
+          </section>
+
+          <section class="co-section" aria-labelledby="h-contact">
+            <div class="co-section-head"><h2 id="h-contact">Contact</h2></div>
+            <div class="fl"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Email</label><p class="fl-err">Enter a valid email address</p></div>
+            <label class="check"><input type="checkbox" name="news" checked><span class="check-box"><i data-icon="check"></i></span>Email me with news and offers</label>
+          </section>
+
+          <section class="co-section" aria-labelledby="h-delivery">
+            <div class="co-section-head"><h2 id="h-delivery">Delivery</h2></div>
+            <div class="fl fl-select"><select id="country" name="country" autocomplete="country"><option value="US" selected>United States</option></select><label for="country">Country/Region</label></div>
+            <div class="row-2">
+              <div class="fl"><input id="first" name="first" autocomplete="given-name" placeholder=" " required><label for="first">First name</label><p class="fl-err">Enter a first name</p></div>
+              <div class="fl"><input id="last" name="last" autocomplete="family-name" placeholder=" " required><label for="last">Last name</label><p class="fl-err">Enter a last name</p></div>
+            </div>
+            <div class="fl"><input id="address1" name="address1" autocomplete="address-line1" placeholder=" " required><label for="address1">Address</label><p class="fl-err">Enter an address</p></div>
+            <div class="fl"><input id="address2" name="address2" autocomplete="address-line2" placeholder=" "><label for="address2">Apartment, suite, etc. (optional)</label></div>
+            <div class="row-3">
+              <div class="fl"><input id="city" name="city" autocomplete="address-level2" placeholder=" " required><label for="city">City</label><p class="fl-err">Enter a city</p></div>
+              <div class="fl fl-select"><select id="state" name="state" autocomplete="address-level1" required></select><label for="state">State</label><p class="fl-err">Select a state</p></div>
+              <div class="fl"><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" placeholder=" " required><label for="zip">ZIP code</label><p class="fl-err">Enter a ZIP code</p></div>
+            </div>
+            <div class="fl"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="phone">Phone (optional, for delivery updates)</label></div>
+          </section>
+
+          <section class="co-section" aria-labelledby="h-shipping">
+            <div class="co-section-head"><h2 id="h-shipping">Shipping method</h2></div>
+            <div class="ship-options" id="ship-options" role="radiogroup" aria-labelledby="h-shipping"></div>
+          </section>
+
+          <section class="co-section" aria-labelledby="h-payment">
+            <div class="co-section-head"><h2 id="h-payment">Payment</h2><p class="co-section-sub"><i data-icon="lock"></i>All transactions are secure and encrypted.</p></div>
+            <div class="pay-box">
+              <div class="pay-box-head"><span class="radio on"><i data-icon="check"></i></span><strong>Credit card</strong><span id="card-icons"></span></div>
+              <div class="pay-box-body">
+                <div class="fl"><input id="cc-number" name="cc-number" autocomplete="cc-number" inputmode="numeric" placeholder=" " required pattern="[\d ]{15,23}"><label for="cc-number">Card number</label><i data-icon="lock" class="fl-icon"></i><p class="fl-err">Enter a valid card number</p></div>
+                <div class="row-2">
+                  <div class="fl"><input id="cc-exp" name="cc-exp" autocomplete="cc-exp" inputmode="numeric" placeholder=" " required pattern="(0[1-9]|1[0-2]) ?/ ?\d{2}"><label for="cc-exp">Expiration date (MM / YY)</label><p class="fl-err">Enter a valid expiration date</p></div>
+                  <div class="fl"><input id="cc-csc" name="cc-csc" autocomplete="cc-csc" inputmode="numeric" placeholder=" " required pattern="\d{3,4}"><label for="cc-csc">Security code</label><p class="fl-err">Enter the security code</p></div>
+                </div>
+                <div class="fl"><input id="cc-name" name="cc-name" autocomplete="cc-name" placeholder=" " required><label for="cc-name">Name on card</label><p class="fl-err">Enter the name on the card</p></div>
+                <label class="check"><input type="checkbox" checked disabled><span class="check-box"><i data-icon="check"></i></span>Use shipping address as billing address</label>
+              </div>
+            </div>
+          </section>
+
+          <div class="co-assure">
+            <div><i data-icon="shield-check"></i><span><strong>Secure checkout</strong>Encrypted and protected</span></div>
+            <div><i data-icon="returns"></i><span><strong id="assure-returns">Free 30-day returns</strong>Full refund if it's not a hit</span></div>
+            <div><i data-icon="truck"></i><span><strong id="assure-ship">Arrives Dec 2 – Dec 4</strong>Tracking number provided</span></div>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><i data-icon="lock"></i><span id="pay-label">Pay now</span></button>
+
+          <nav class="co-policies" aria-label="Policies"><a href="policies.html#returns">Refund policy</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#terms">Terms of service</a></nav>
+        </form>
+      </div>
+    </div>
+
+    <aside class="co-summary" id="co-summary" aria-label="Order summary">
+      <div class="co-summary-inner">
+        <ul class="sum-lines" id="sum-lines"></ul>
+        <form class="discount" id="discount-form">
+          <div class="fl"><input id="code" name="code" placeholder=" " autocomplete="off"><label for="code">Discount code</label></div>
+          <button class="btn btn-outline" type="submit" id="code-apply">Apply</button>
+        </form>
+        <p class="discount-msg" id="discount-msg" role="status"></p>
+        <dl class="sum-totals" id="sum-totals"></dl>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
