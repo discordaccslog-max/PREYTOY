@@ -1,7 +1,7 @@
 /* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
 
 const REVIEWS = [
-  { name: 'Megan R.', rating: 5, date: '2026-11-21', color: 'orange', title: 'Rainy day saver', text: "My lab refuses to go out when it's pouring so this has been a lifesaver. He stalks the little squirrels like it's his actual job lol" },
+  { name: 'Megan R.', rating: 5, date: '2026-11-21', color: 'orange', featured: true, title: 'Rainy day saver', text: "My lab refuses to go out when it's pouring, so this has been a lifesaver. He stalks the little squirrels like it's his actual job lol" },
   { name: 'Daniel K.', rating: 5, date: '2026-11-18', color: 'orange', photo: 'img/dog-review-4', title: 'Better than another squeaky toy', text: 'We have a whole basket of toys he ignores. This one he actually cares about. Watching him tilt his head at the floor is the best part of my evening.' },
   { name: 'Priya S.', rating: 4, date: '2026-11-15', color: 'red', title: 'Great, just needs a dark room', text: 'Works really well once the lights are low. In a bright room the squirrels are hard to see, so we use it after dinner. Our beagle is obsessed.' },
   { name: 'jess m.', rating: 5, date: '2026-11-09', color: 'red', photo: 'img/dog-review-2', title: 'both my dogs go nuts', text: 'bought it for the puppy but my 9 yr old collie joins in every single time i switch it on. did not expect that at all' },
@@ -46,6 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
   $('summary-stars').innerHTML = starsHTML(Math.round(STORE.rating));
   $('review-count').textContent = `${STORE.ratingWord} · based on ${STORE.reviewCount.toLocaleString('en-US')} reviews`;
   $('trust-ship').textContent = Delivery.windowText(STORE.shipping.standard);
+  const pd = STORE.shipping.processingDays;
+  $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
+  $('assure-ships').textContent = `Ships in ${pd} business day${pd === 1 ? '' : 's'}`;
+  // featured quote = first sentence of the featured review, verbatim
+  const fr = REVIEWS.find((r) => r.featured);
+  $('tp-quote-text').textContent = fr.text.match(/^.*?[.!?](?=\s|$)/)[0];
+  $('tp-quote-by').textContent = `— ${fr.name}, verified buyer`;
 
   /* ---- gallery ---- */
   const track = $('gallery-track');

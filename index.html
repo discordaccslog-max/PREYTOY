@@ -37,12 +37,19 @@
         </div>
 
         <div class="buy">
-          <!-- Trustpilot (circled) -->
+          <!-- Trustpilot (circled) + featured quote -->
+          <div class="rating-block">
           <a class="tp-row" href="#reviews" id="tp-row" aria-label="Rated 4.7 out of 5 on Trustpilot. Read reviews">
             <span class="tp-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b67a" d="M12 1.5l2.47 7.6h8l-6.47 4.7 2.47 7.6L12 16.7l-6.47 4.7 2.47-7.6L1.53 9.1h8z"/></svg>Trustpilot</span>
             <span class="tp-stars" id="tp-stars" aria-hidden="true"></span>
             <span class="tp-score"><strong id="tp-word">Excellent</strong> · <span id="tp-num">4.7</span> / 5</span>
           </a>
+          <a class="tp-quote" href="#reviews" id="tp-quote">
+            <span class="stars stars-sm" role="img" aria-label="5 out of 5 stars"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span></span>
+            <q id="tp-quote-text">My lab refuses to go out when it's pouring, so this has been a lifesaver.</q>
+            <span class="tp-quote-by" id="tp-quote-by">— Megan R., verified buyer</span>
+          </a>
+          </div>
 
           <h1 class="product-title" id="product-title">PreyToy 3D Dog Projector</h1>
           <p class="tagline">A squirrel hunt for your dog, right on your living room floor.</p>
@@ -81,10 +88,11 @@
           </div>
 
           <!-- Reassurance + delivery (circled) -->
-          <div class="assure">
-            <span><i data-icon="shield-check"></i>Secure Checkout</span>
-            <span><i data-icon="circle-check"></i>Shop With Confidence</span>
-          </div>
+          <ul class="assure-stack" aria-label="Our guarantees">
+            <li><i data-icon="returns"></i><span><strong id="assure-returns">Free 30-day returns</strong><span>Full refund + prepaid label if your dog's not into it</span></span></li>
+            <li><i data-icon="truck"></i><span><strong id="assure-ships">Ships in 1 business day</strong><span>Tracking number emailed on dispatch</span></span></li>
+            <li><i data-icon="lock"></i><span><strong>Secure checkout</strong><span>Encrypted payments</span></span></li>
+          </ul>
           <div id="pay-icons"></div>
 
           <ol class="timeline" aria-label="Estimated delivery timeline">

@@ -220,9 +220,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .atc.added { background: var(--ok); color: #fff; }
 
 /* Reassurance under ATC (circled features) */
-.assure { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 14px; font-weight: 500; margin-top: -4px; }
-.assure span { display: inline-flex; align-items: center; gap: 7px; }
-.assure .ico { width: 18px; height: 18px; color: var(--accent-ink); }
+.assure-stack { display: grid; gap: 10px; margin-top: -2px; }
+.assure-stack li { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; line-height: 1.4; }
+.assure-stack .ico { width: 20px; height: 20px; color: var(--accent-ink); margin-top: 1px; }
+.assure-stack li > span { display: grid; }
+.assure-stack strong { font-weight: 700; }
+.assure-stack li > span > span { color: var(--muted); text-wrap: pretty; }
+@container (min-width: 500px) {
+  .assure-stack li > span { display: block; }
+  .assure-stack li > span > span::before { content: ' · '; }
+}
+
+/* featured quote under the rating */
+.rating-block { display: grid; gap: 6px; }
+.tp-quote { display: block; min-height: 44px; padding: 2px 0; text-decoration: none; font-size: 16px; line-height: 1.45; width: fit-content; max-width: 100%; }
+.tp-quote .stars-sm { font-size: 14px; margin-right: 6px; vertical-align: 1px; }
+.tp-quote q { font-style: italic; color: var(--ink-2); }
+.tp-quote:hover q { text-decoration: underline; text-underline-offset: 3px; }
+.tp-quote-by { font-size: 13.5px; color: var(--muted); white-space: nowrap; margin-left: 4px; }
 .pay-icons { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
 .pay-icons li { display: grid; place-items: center; width: 50px; height: 32px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .pay-icons img { width: 38px; height: 24px; }
@@ -455,7 +470,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tl-label { font-size: 15px; }
   .tl-date { font-size: 13px; }
   .tl-tip { width: 180px; }
-  .assure { gap: 16px; }
   .pay-icons { gap: 5px; }
   .pay-icons li { width: 42px; height: 28px; }
   .pay-icons img { width: 34px; height: 21px; }
