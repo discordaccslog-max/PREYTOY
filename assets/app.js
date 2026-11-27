@@ -1,8 +1,9 @@
-/* PreyToy demo store — shared config, cart, delivery dates, header/footer, cart drawer. */
+/* PawGlow Toys demo store — shared config, cart, delivery dates, header/footer, cart drawer. */
 
 const STORE = {
-  name: 'PreyToy',
-  email: 'hello@preytoy.com',
+  name: 'PawGlow Toys',
+  wordmark: ['PawGlow', 'Toys'], // [brand, suffix] as shown in the logo
+  email: 'hello@pawglowtoys.com',
   currency: 'USD',
   rating: 4.7,
   ratingWord: 'Excellent',
@@ -10,8 +11,8 @@ const STORE = {
   returnsDays: 30,
   product: {
     id: 'preytoy-3d-dog-projector',
-    title: 'PreyToy 3D Dog Projector',
-    short: 'PreyToy',
+    title: 'PawGlow 3D Dog Projector',
+    short: 'PawGlow',
     tagline: 'A squirrel hunt for your dog',
     price: 24.99,
     compareAt: 64.99,
@@ -188,6 +189,8 @@ function hydrateIcons(root = document) {
 
 const PAW = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="7.5" cy="13" rx="3.2" ry="4" fill="currentColor"/><ellipse cx="13" cy="7.5" rx="3.2" ry="4.2" fill="currentColor"/><ellipse cx="19.5" cy="7.5" rx="3.2" ry="4.2" fill="currentColor"/><ellipse cx="25" cy="13" rx="3.2" ry="4" fill="currentColor"/><path d="M16.2 14.5c-4.6 0-9 5.6-9 9.4 0 2.6 2.2 3.6 4.4 3.1 1.8-.4 3-1 4.6-1s2.8.6 4.6 1c2.2.5 4.4-.5 4.4-3.1 0-3.8-4.4-9.4-9-9.4Z" fill="currentColor"/></svg>';
 const SEAL = '<svg class="seal" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 2.5l3.1 2.3 3.8-.6 1.8 3.4 3.6 1.3.1 3.8 2.8 2.7-1.5 3.6 1.5 3.6-2.8 2.7-.1 3.8-3.6 1.3-1.8 3.4-3.8-.6L20 37.5l-3.1-2.3-3.8.6-1.8-3.4-3.6-1.3-.1-3.8-2.8-2.7L6.3 21 4.8 17.4l2.8-2.7.1-3.8 3.6-1.3 1.8-3.4 3.8.6z"/><g fill="currentColor" transform="translate(11.2 11.2) scale(.55)"><ellipse cx="7.5" cy="13" rx="3.2" ry="4"/><ellipse cx="13" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="19.5" cy="7.5" rx="3.2" ry="4.2"/><ellipse cx="25" cy="13" rx="3.2" ry="4"/><path d="M16.2 14.5c-4.6 0-9 5.6-9 9.4 0 2.6 2.2 3.6 4.4 3.1 1.8-.4 3-1 4.6-1s2.8.6 4.6 1c2.2.5 4.4-.5 4.4-3.1 0-3.8-4.4-9.4-9-9.4Z"/></g></svg>';
+const logoHTML = () => `${PAW}<span class="logo-word">${STORE.wordmark[0]}<span class="logo-suffix">${STORE.wordmark[1]}</span></span>`;
+const logoLink = (attrs = '') => `<a class="logo" href="index.html" aria-label="${STORE.name} home"${attrs}>${logoHTML()}</a>`;
 const PAY_ICONS = ['master', 'american_express', 'apple_pay', 'google_pay', 'shopify_pay', 'discover', 'visa'];
 const PAY_NAMES = { master: 'Mastercard', american_express: 'American Express', apple_pay: 'Apple Pay', google_pay: 'Google Pay', shopify_pay: 'Shop Pay', discover: 'Discover', visa: 'Visa' };
 const payIconsHTML = (cls = 'pay-icons') => `<ul class="${cls}" aria-label="Accepted payment methods">${PAY_ICONS.map((p) => `<li><img src="img/pay/${p}.svg" alt="${PAY_NAMES[p]}" width="38" height="24"></li>`).join('')}</ul>`;
@@ -213,7 +216,7 @@ function renderChrome() {
       <div class="header-bar">
         <div class="container header-inner">
           <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">${icon('menu')}</button>
-          <a class="logo" href="index.html" aria-label="${STORE.name} home">${PAW}<span>${STORE.name}</span></a>
+          ${logoLink()}
           <nav class="main-nav" aria-label="Main">
             <a href="index.html#buy">Shop</a><a href="index.html#how">How it works</a><a href="index.html#reviews">Reviews</a><a href="index.html#faq">FAQ</a><a href="catalog.html">Catalog</a>
           </nav>
@@ -226,7 +229,7 @@ function renderChrome() {
       <div class="mobile-nav" id="mobile-nav" hidden>
         <div class="scrim" data-close></div>
         <nav class="mobile-nav-panel" aria-label="Mobile">
-          <div class="mobile-nav-head"><a class="logo" href="index.html">${PAW}<span>${STORE.name}</span></a><button class="icon-btn" data-close aria-label="Close menu">${icon('x')}</button></div>
+          <div class="mobile-nav-head">${logoLink()}<button class="icon-btn" data-close aria-label="Close menu">${icon('x')}</button></div>
           <a href="index.html#buy" data-close>Shop</a><a href="index.html#how" data-close>How it works</a><a href="index.html#reviews" data-close>Reviews</a><a href="index.html#faq" data-close>FAQ</a><a href="catalog.html" data-close>Catalog</a><a href="policies.html#contact" data-close>Contact</a>
         </nav>
       </div>`;
@@ -236,7 +239,7 @@ function renderChrome() {
     footer.innerHTML = `
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="logo" href="index.html">${PAW}<span>${STORE.name}</span></a>
+          ${logoLink()}
           <p>Projected squirrels for your dog to stalk, chase and pounce on. Nothing to chew, swallow or lose.</p>
         </div>
         <div><h3>Shop</h3><a href="index.html#buy">${STORE.product.title}</a><a href="index.html#how">How it works</a><a href="index.html#reviews">Reviews</a><a href="catalog.html">Catalog</a></div>
@@ -397,9 +400,17 @@ function initReveal() {
   els.forEach((e) => io.observe(e));
 }
 
+/* ---------- names in static copy ---------- */
+function fillNames(root = document) {
+  const names = { store: STORE.name, title: STORE.product.title, short: STORE.product.short };
+  root.querySelectorAll('[data-name]').forEach((el) => { el.textContent = names[el.dataset.name]; });
+  root.querySelectorAll('[data-logo]').forEach((el) => { el.innerHTML = logoHTML(); el.setAttribute('aria-label', `${STORE.name} home`); });
+}
+
 /* ---------- boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
+  fillNames();
   hydrateIcons();
   renderCartDrawer();
   updateCartCount();

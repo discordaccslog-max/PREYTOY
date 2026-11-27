@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const methods = [S.standard, S.express];
   const co = { ship: 'standard', code: null };
 
-  $('co-logo').innerHTML = `${PAW}<span>${STORE.name}</span>`;
   $('card-icons').innerHTML = payIconsHTML('pay-icons pay-icons-sm');
   $('card-icons').querySelectorAll('li').forEach((li, i) => { if (![0, 1, 5, 6].includes(i)) li.remove(); });
   $('state').innerHTML = '<option value="" disabled selected></option>' + US_STATES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');

@@ -1,9 +1,9 @@
 /* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
 
 const GALLERY = [
-  { src: 'img/dog-orange', alt: 'PreyToy projector in Orange, a puppy-paw shape with floppy ears on a white base', color: 'orange' },
-  { src: 'img/dog-red', alt: 'PreyToy projector in Red', color: 'red' },
-  { src: 'img/dog-blue', alt: 'PreyToy projector in Blue', color: 'blue' },
+  { src: 'img/dog-orange', alt: `${STORE.product.short} projector in Orange, a puppy-paw shape with floppy ears on a white base`, color: 'orange' },
+  { src: 'img/dog-red', alt: `${STORE.product.short} projector in Red, a puppy-paw shape with floppy ears on a white base`, color: 'red' },
+  { src: 'img/dog-blue', alt: `${STORE.product.short} projector in Blue, a puppy-paw shape with floppy ears on a white base`, color: 'blue' },
   { src: 'img/dog-life-orange', alt: 'Golden retriever stalking orange projected squirrels on a living room rug', color: 'orange' },
   { src: 'img/dog-life-blue', alt: 'Labrador bounding toward blue glowing holes on the carpet', color: 'blue' },
   { src: 'img/dog-life-red', alt: 'German shepherd pouncing on red projected squirrels', color: 'red' },
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- FAQ ---- */
   const s = STORE.shipping;
   const FAQ = [
-    ['Are the squirrels real?', "No. PreyToy projects them onto the floor as light. To your dog they look like squirrels popping out of holes, which is what makes the chase so much fun, but there's nothing real to catch."],
+    ['Are the squirrels real?', `No. ${P.short} projects them onto the floor as light. To your dog they look like squirrels popping out of holes, which is what makes the chase so much fun, but there's nothing real to catch.`],
     ['Can I order more than one color?', 'Yes. Pick a color and add it to your cart, then pick another color and add that too. Each one ships in the same order.'],
     ["What's the difference between the colors?", 'The color of the projector and its glow: the Orange one glows orange, the Red one glows red, and the Blue one glows blue.'],
     ['Is it safe for my dog?', "The prey is all projected light, so there's nothing to chew up or swallow. Always supervise playtime, and keep the projector and its power cable out of reach of chewing."],

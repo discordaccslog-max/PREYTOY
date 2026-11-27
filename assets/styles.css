@@ -1,4 +1,4 @@
-/* PreyToy demo store */
+/* PawGlow Toys demo store */
 :root {
   --bg: #ffffff;
   --bg-soft: #f7f5f1;
@@ -73,8 +73,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .announce-track { animation: none; } }
 .header-bar { height: 72px; background: rgba(255, 255, 255, .96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
-.logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: .01em; text-transform: uppercase; }
-.logo-mark { width: 30px; height: 30px; color: var(--accent); }
+.logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; flex: none; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: .01em; text-transform: uppercase; }
+.logo-mark { width: 30px; height: 30px; flex: none; color: var(--accent); filter: drop-shadow(0 0 6px rgba(255, 122, 26, .45)); }
+.logo-suffix { margin-left: .24em; font-weight: 500; color: var(--muted); }
 .main-nav { display: flex; gap: 4px; margin: 0 auto; }
 .main-nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 14px; border-radius: var(--radius-sm); }
 .main-nav a:hover { background: var(--bg-soft); }
@@ -526,4 +527,10 @@ main section[id] { scroll-margin-top: 72px; }
   .guarantee { margin-top: 14px; }
   .drawer-scroll { padding-bottom: 14px; }
   .drawer-foot { gap: 8px; padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+
+/* wordmark, very small phones: one step down so it never wraps */
+@media (max-width: 380px) {
+  .logo { font-size: 20px; gap: 6px; }
+  .logo-mark { width: 22px; height: 22px; }
 }
