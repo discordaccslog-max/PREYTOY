@@ -213,3 +213,19 @@
   .co-tp-row { display: flex; }
   .co-summary-toggle-inner { height: 60px; }
 }
+
+/* ---------- Shipping cards: carrier logo + FASTEST pill (screenshot match) ---------- */
+.ship-card { grid-template-columns: 22px 1fr auto; align-items: center; }
+.ship-card .ship-ico { display: none; }
+.ship-body { gap: 4px; }
+.ship-top { flex-wrap: wrap; align-items: center; }
+.ship-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: #fff8e0; color: #8a6a00; border: 1px solid #ffd66b; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ship-check { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: 13px; }
+.ship-check .ico { width: 14px; height: 14px; stroke-width: 2.5; }
+.ship-right { display: grid; justify-items: end; gap: 6px; min-width: 96px; }
+.ship-logo { height: 32px; width: auto; max-width: 110px; object-fit: contain; }
+.ship-price-col { display: grid; justify-items: end; }
+@media (max-width: 599px) {
+  .ship-right { min-width: 76px; }
+  .ship-logo { height: 26px; max-width: 86px; }
+}

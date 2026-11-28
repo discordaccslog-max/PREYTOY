@@ -32,8 +32,8 @@ const STORE = {
   shipping: {
     cutoffHour: 14, // 2 PM in the shopper's own timezone
     processingDays: 1,
-    standard: { id: 'standard', name: 'Standard Tracked', carrier: 'USPS', price: 0, min: 2, max: 4 },
-    express: { id: 'express', name: 'Express FedEx', carrier: 'FedEx', price: 14.95, min: 1, max: 1 },
+    standard: { id: 'standard', name: 'Standard USPS Shipping', carrier: 'USPS', price: 0, min: 3, max: 4, logo: 'img/carriers/usps.webp' },
+    express: { id: 'express', name: 'Express FedEx Shipping', carrier: 'FedEx', price: 5.99, min: 1, max: 3, logo: 'img/carriers/fedex.webp', badge: 'FASTEST' },
   },
   sale: { name: 'Black Friday', end: new Date(2026, 10, 30, 23, 59, 59) },
 };
@@ -79,8 +79,8 @@ const Delivery = (() => {
       ordered: today,
       afterCutoff,
       ready,
-      standard: [addBiz(ready, s.standard.min), addBiz(ready, s.standard.max)],
-      express: [addBiz(ready, s.express.min), addBiz(ready, s.express.max)],
+      standard: [addBiz(start, s.standard.min), addBiz(start, s.standard.max)],
+      express: [addBiz(start, s.express.min), addBiz(start, s.express.max)],
     };
   }
   const fmt = (d, opts = { month: 'short', day: 'numeric' }) => d.toLocaleDateString('en-US', opts);
@@ -88,7 +88,7 @@ const Delivery = (() => {
   const range = (a, b, f = fmt) => (key(a) === key(b) ? f(a) : `${f(a)} – ${f(b)}`);
   const s = STORE.shipping;
   const p = s.processingDays;
-  const windowText = (m) => (m.min === m.max ? `${p + m.min} business days` : `${p + m.min}–${p + m.max} business days`);
+  const windowText = (m) => (m.min === m.max ? `${m.min} business days` : `${m.min}–${m.max} business days`);
   return { estimate, isBiz, fmt, fmtLong, range, windowText };
 })();
 

@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }).join('');
   $('trust-ship').textContent = Delivery.windowText(STORE.shipping.standard);
   if ($('promise-count')) $('promise-count').textContent = STORE.reviewCount.toLocaleString('en-US');
+  if ($('tp-viewall-count')) $('tp-viewall-count').textContent = STORE.reviewCount.toLocaleString('en-US');
   const pd = STORE.shipping.processingDays;
   $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
   $('assure-ships').textContent = `Ships in ${pd} business day${pd === 1 ? '' : 's'}`;
