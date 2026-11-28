@@ -38,7 +38,7 @@ function billToFromOrder(order, fallback = {}) {
     state: (b.state || fallback.state || '').slice(0, 40),
     zip: (b.zip || fallback.zip || '').slice(0, 20),
     country: 'US',
-    phone: (order.phone || '').slice(0, 25),
+    phoneNumber: (order.phone || '').slice(0, 25),
   };
 }
 
