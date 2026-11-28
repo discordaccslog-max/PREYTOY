@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<li><span class="tp-bar-label">${stars}-star</span><span class="tp-bar-track" role="img" aria-label="${pct}% of reviews are ${stars}-star"><span class="tp-bar-fill tps-${stars}" style="width:${(count / totalRatings) * 100}%"></span></span><span class="tp-bar-pct">${pct < 1 ? '<1' : pct}%</span></li>`;
   }).join('');
   $('trust-ship').textContent = Delivery.windowText(STORE.shipping.standard);
+  if ($('promise-count')) $('promise-count').textContent = STORE.reviewCount.toLocaleString('en-US');
   const pd = STORE.shipping.processingDays;
   $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
   $('assure-ships').textContent = `Ships in ${pd} business day${pd === 1 ? '' : 's'}`;
