@@ -30,9 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
   $('tp-word').textContent = STORE.ratingWord;
   $('tp-num').textContent = STORE.rating;
   $('tp-row').setAttribute('aria-label', `Rated ${STORE.rating} out of 5 on Trustpilot. Read reviews`);
-  $('big-score').textContent = STORE.rating;
-  $('summary-stars').innerHTML = starsHTML(Math.round(STORE.rating));
-  $('review-count').textContent = `${STORE.ratingWord} · based on ${STORE.reviewCount.toLocaleString('en-US')} reviews`;
+  $('tp-big-word').textContent = STORE.ratingWord;
+  $('tp-score-meta').innerHTML = `TrustScore <strong>${STORE.rating}</strong> | ${reviewCountText()} reviews`;
+  const totalRatings = STORE.ratingBreakdown.reduce((a, b) => a + b, 0);
+  $('tp-bars').innerHTML = STORE.ratingBreakdown.map((count, i) => {
+    const stars = 5 - i;
+    const pct = Math.round((count / totalRatings) * 100);
+    return `<li><span class="tp-bar-label">${stars}-star</span><span class="tp-bar-track" role="img" aria-label="${pct}% of reviews are ${stars}-star"><span class="tp-bar-fill tps-${stars}" style="width:${(count / totalRatings) * 100}%"></span></span><span class="tp-bar-pct">${pct < 1 ? '<1' : pct}%</span></li>`;
+  }).join('');
   $('trust-ship').textContent = Delivery.windowText(STORE.shipping.standard);
   const pd = STORE.shipping.processingDays;
   $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
@@ -198,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
   rtrack.innerHTML = REVIEWS.map((r) => { const c = Cart.color(r.color); return `
     <article class="review">
       <div class="review-card">
-        <div class="review-top">${starsHTML(r.rating)}<span class="review-date">${fmtDate(r.date)}</span></div>
+        <div class="review-top">${tpStarsHTML(r.rating)}<span class="review-date">${fmtDate(r.date)}</span></div>
         <h3>${r.title}</h3>
         <blockquote><p>${r.text}</p></blockquote>
         ${r.photo ? `<div class="review-photo"><img src="${r.photo}-480.webp" alt="Customer photo from ${r.name}" width="480" height="300" loading="lazy"></div>` : ''}

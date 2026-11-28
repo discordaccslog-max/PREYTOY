@@ -8,6 +8,7 @@ const STORE = {
   rating: 4.7,
   ratingWord: 'Excellent',
   reviewCount: 2148,
+  ratingBreakdown: [1718, 301, 86, 21, 22], // 5★ → 1★, sums to reviewCount, averages 4.7
   returnsDays: 30,
   supportReplyDays: 1,
   product: {
@@ -203,6 +204,9 @@ function tpCardHTML(review, attrs = '', cls = '') {
     <span class="tp-card-quote"><q>${quoteOf(review)}</q><span class="tp-card-by">— ${review.name}, verified buyer ${icon('circle-check')}</span></span>
   </a>`;
 }
+// Trustpilot-style star blocks: white star on a square, coloured by rating (5 green, 4 light green, 3 yellow, 2 orange, 1 red)
+const TP_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 7.2h7.6l-6.1 4.5 2.3 7.3L12 17l-6.4 4.5 2.3-7.3-6.1-4.5h7.6z"/></svg>';
+const tpStarsHTML = (n, cls = '') => `<span class="tps tps-${n} ${cls}" role="img" aria-label="Rated ${n} out of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<span class="${i <= n ? 'on' : ''}">${TP_STAR}</span>`).join('')}</span>`;
 const guaranteeHTML = () => `<div class="guarantee">${SEAL}<p><strong>${STORE.returnsDays}-day money-back guarantee</strong><span>Not a hit with your dog? Send it back free. We email you a prepaid label.</span></p></div>`;
 const replyText = () => `${STORE.supportReplyDays} business day${STORE.supportReplyDays === 1 ? '' : 's'}`;
 
