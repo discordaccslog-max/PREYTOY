@@ -16,7 +16,7 @@ const STORE = {
     title: 'PawGlow 3D Dog Projector',
     short: 'PawGlow',
     tagline: 'A squirrel hunt for your dog',
-    price: 36.99,
+    price: 3.99,
     compareAt: 64.99,
     colors: [
       { id: 'orange', name: 'Orange', hex: '#F07A1F', img: 'img/dog-orange' },
