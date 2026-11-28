@@ -8,7 +8,7 @@ const BRAND = {
   upper: 'PAWGLOW',
   wordmark: ['PAWGLOW', 'TOYS'],
   domain: 'pawglowtoys.com',
-  supportEmail: 'hello@pawglowtoys.com',
+  supportEmail: 'orders@pawglowtoys.com',
   supportPhone: '(954) 289-1648',
   supportPhoneRaw: '+19542891648',
   supportHours: 'Available via text only, 24/7',

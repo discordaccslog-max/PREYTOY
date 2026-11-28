@@ -3,7 +3,7 @@
 const STORE = {
   name: 'PawGlow Toys',
   wordmark: ['PawGlow', 'Toys'], // [brand, suffix] as shown in the logo
-  email: 'hello@pawglowtoys.com',
+  email: 'orders@pawglowtoys.com',
   currency: 'USD',
   rating: 4.7,
   ratingWord: 'Excellent',
