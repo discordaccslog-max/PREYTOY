@@ -147,16 +147,31 @@ document.addEventListener('DOMContentLoaded', () => {
   $('atc').addEventListener('click', () => addSelection($('atc')));
   $('sticky-btn').addEventListener('click', () => addSelection($('sticky-btn')));
 
-  /* ---- sticky mobile bar ---- */
+  /* ---- sticky add-to-cart bar ----
+     Shows once the main Add to Cart button has scrolled above the sticky
+     header. Scroll-based so it fires on every mobile browser (iOS Safari,
+     Chrome Android, in-app webviews), not just ones where IntersectionObserver
+     fires reliably for off-screen or backgrounded tabs. */
   const sticky = $('sticky-atc');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => {
-      const show = !en.isIntersecting && en.boundingClientRect.top < 0;
-      sticky.classList.toggle('show', show);
-      sticky.setAttribute('aria-hidden', String(!show));
-      $('sticky-btn').tabIndex = show ? 0 : -1;
-    }, { rootMargin: '-72px 0px 0px 0px' }).observe($('atc'));
+  const stickyBtn = $('sticky-btn');
+  function checkSticky() {
+    const r = $('atc').getBoundingClientRect();
+    const show = r.bottom < 80; // ATC has scrolled above the sticky header
+    sticky.classList.toggle('show', show);
+    // Inline transform so this overrides any CSS specificity/cascade quirks
+    // in iOS Safari, Android webviews, etc.
+    sticky.style.transform = show ? 'translateY(0)' : 'translateY(140%)';
+    sticky.setAttribute('aria-hidden', String(!show));
+    stickyBtn.tabIndex = show ? 0 : -1;
   }
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { checkSticky(); ticking = false; }); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', checkSticky);
+  // Re-check once images finish loading (ATC's final Y position depends on the
+  // gallery image dimensions).
+  window.addEventListener('load', checkSticky);
+  checkSticky();
 
   /* ---- countdown ---- */
   const cdIds = { name: 'sale-name', ends: 'sale-ends', d: 'cd-d', h: 'cd-h', m: 'cd-m', s: 'cd-s' };
