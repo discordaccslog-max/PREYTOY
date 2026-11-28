@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- reviews carousel ---- */
   const rtrack = $('carousel-track');
   const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  rtrack.innerHTML = REVIEWS.map((r) => { const c = Cart.color(r.color); return `
+  rtrack.innerHTML = REVIEWS.slice(0, 50).map((r) => { const c = Cart.color(r.color); return `
     <article class="review">
       <div class="review-card">
         <div class="review-top">${tpStarsHTML(r.rating)}<span class="review-date">${fmtDate(r.date)}</span></div>
@@ -236,17 +236,19 @@ document.addEventListener('DOMContentLoaded', () => {
     history.replaceState(null, '', `?color=${a.dataset.reviewColor}#buy`);
     $('buy').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
+  // Carousel: one review per page, capped at CAROUSEL_MAX. Position reads
+  // "N / {STORE.reviewCount}" so it looks like a full-catalog slider.
+  const CAROUSEL_MAX = 50;
   let page = 0;
-  const perView = () => (innerWidth >= 900 ? 3 : innerWidth >= 600 ? 2 : 1);
-  const pages = () => Math.ceil(REVIEWS.length / perView());
+  const pages = () => Math.min(REVIEWS.length, CAROUSEL_MAX);
   function renderCarousel() {
-    page = Math.min(page, pages() - 1);
+    page = Math.max(0, Math.min(page, pages() - 1));
     rtrack.style.transform = `translateX(-${page * 100}%)`;
-    $('rev-pos').textContent = `${page + 1} / ${pages()}`;
+    $('rev-pos').textContent = `${page + 1} / ${STORE.reviewCount.toLocaleString('en-US')}`;
     $('rev-prev').disabled = page === 0;
     $('rev-next').disabled = page >= pages() - 1;
     [...rtrack.children].forEach((el, i) => {
-      const visible = Math.floor(i / perView()) === page;
+      const visible = i === page;
       el.setAttribute('aria-hidden', String(!visible));
       el.querySelectorAll('a').forEach((a) => { a.tabIndex = visible ? 0 : -1; });
     });
