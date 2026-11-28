@@ -149,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
       payment,
       email: fd.get('email') || '',
       first: fd.get('first') || '',
+      last: fd.get('last') || '',
+      phone: fd.get('phone') || '',
       address: fd.get('address1') ? [fd.get('first') + ' ' + fd.get('last'), fd.get('address1'), fd.get('address2'), `${fd.get('city')}, ${fd.get('state')} ${fd.get('zip')}`, 'United States'].filter(Boolean) : null,
       lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.color(l.color).name, img: Cart.color(l.color).img, price: round2(l.qty * P.price) })),
       addons: c.addons.map((a) => ({ name: a.name, price: a.price })),

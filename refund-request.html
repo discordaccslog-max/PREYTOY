@@ -102,6 +102,13 @@
         <h1 class="rf-title">Review &amp; Submit</h1>
         <p class="rf-lead">Please review your refund request details before submitting.</p>
         <dl class="rf-summary" id="rf-summary"></dl>
+        <!-- Honeypot: off-screen, out of tab order, hidden from screen readers.
+             Bots fill every input including this; a non-empty value makes the
+             server silently accept the submission without sending anything. -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label for="rf-website">Website</label>
+          <input id="rf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <p class="rf-submit-err" id="rf-submit-err" role="alert" hidden></p>
         <div class="rf-actions">
           <button type="button" class="btn btn-outline" data-back="4">Back</button>

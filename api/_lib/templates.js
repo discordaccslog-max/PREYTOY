@@ -1,6 +1,6 @@
 // Email templates. Each returns { subject, html }.
 
-const { BRAND, COLORS, FONT, siteUrl, money, escapeHtml } = require('./brand');
+const { BRAND, COLORS, FONT, REFUND_COPY, siteUrl, money, escapeHtml } = require('./brand');
 const { shell, card, h1, h2, p, tag, button, rows, notice } = require('./email');
 
 const CARRIER_URL = {
@@ -148,42 +148,23 @@ function refundApproved(d) {
   return { subject, html: shell({ preview: `Your refund has been approved and is on its way back to your original payment method.`, body }) };
 }
 
-/* ------------------------------------------------------------------ Refund request: customer copy */
-function refundRequestReceived(d) {
-  const num = d.orderId ? String(d.orderId).trim() : '';
-  const subject = num ? `We've received your refund request for ${num}` : `We've received your refund request`;
+/* ------------------------------------------------------------------ Refund request: customer approval on submit */
+// Keep this wording in sync with the submitted screen in refund-request.html
+// (REFUND_COPY in brand.js is the shared source for the two long paragraphs).
+function refundOnSubmit(d) {
+  const num = d.orderNumber ? String(d.orderNumber).trim() : '';
+  const subject = num ? `Refund request approved — Order ${num}` : `Refund request approved`;
 
   const body = card(`
     ${num ? tag(`Regarding Order ${num}`) : tag('Refund request')}
-    ${h1('Refund request received')}
-    ${p(`${greet(d.firstName)} thanks for sending this over. Your refund request has been submitted and our team will review it shortly.`)}
-    ${rows([
-      num ? ['Order ID', escapeHtml(num)] : null,
-      [d.lastName ? 'Name' : 'First name', escapeHtml([d.firstName, d.lastName].filter(Boolean).join(' '))],
-      ['Email', escapeHtml(d.email)],
-      d.reason ? ['Reason', escapeHtml(d.reason)] : null,
-    ])}
-    ${p(`We'll email you again as soon as it's been reviewed. If you need to add anything, just reply to this message.`, `margin:16px 0 0;color:${COLORS.muted};font-size:14px`)}
+    ${h1('Your refund is on the way.')}
+    ${p(`${greet(d.firstName)} Your refund request has been successfully submitted. Our team will review your request and begin processing it shortly.`)}
+    ${notice(`<strong style="color:${COLORS.ink}">PLEASE NOTE:</strong> ${escapeHtml(REFUND_COPY.note).replace('&amp;mdash;', '&mdash;')}`)}
+    ${p(`<strong style="color:${COLORS.ink}">${escapeHtml(REFUND_COPY.credit)}</strong>`)}
+    ${p(`If you have any questions, reply to this email or text us on ${escapeHtml(BRAND.supportPhone)}.`, `margin-bottom:0;color:${COLORS.muted};font-size:14px`)}
   `);
 
-  return { subject, html: shell({ preview: `Your refund request is in — our team will review it shortly.`, body }) };
+  return { subject, html: shell({ preview: `Your refund request has been submitted — ${BRAND.refundBankDays} days to show on your statement.`, body }) };
 }
 
-/* ------------------------------------------------------------------ Refund request: owner copy */
-function refundRequestOwner(d) {
-  const num = d.orderId ? String(d.orderId).trim() : '(none given)';
-  const body = card(`
-    ${tag('New refund request')}
-    ${h1('Refund request')}
-    ${rows([
-      ['Order ID', escapeHtml(num)],
-      ['Name', escapeHtml([d.firstName, d.lastName].filter(Boolean).join(' ')) || '—'],
-      ['Email', `<a href="mailto:${escapeHtml(d.email)}" style="color:${COLORS.ink}">${escapeHtml(d.email)}</a>`],
-      ['Reason', escapeHtml(d.reason || 'Not given')],
-      ['Submitted', new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })],
-    ])}
-  `);
-  return { subject: `Refund request — ${num}`, html: shell({ preview: `New refund request from ${d.email}`, body }) };
-}
-
-module.exports = { confirmation, tracking, followup, refundApproved, refundRequestReceived, refundRequestOwner, trackingUrl, CARRIER_URL };
+module.exports = { confirmation, tracking, followup, refundApproved, refundOnSubmit, trackingUrl, CARRIER_URL };

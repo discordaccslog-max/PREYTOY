@@ -17,6 +17,13 @@ const BRAND = {
   storeCredit: 50,
 };
 
+// Exact strings mirrored on refund-request.html. Keep them identical: the
+// submitted screen and the email must read the same wording verbatim.
+const REFUND_COPY = {
+  note: "Your refund may take up to 14 days to appear on your original payment method, depending on your bank or payment processor. Please understand that we have no control over these processing times, as they depend entirely on your bank or payment provider and how quickly they process the refund — we thank you for your understanding.",
+  credit: "Your $50 store credit will be emailed to the email on file after your refund has finished finalizing to your original payment method.",
+};
+
 const COLORS = {
   ink: '#141414',
   ink2: '#2b2b2b',
@@ -52,4 +59,4 @@ const escapeHtml = (v) => String(v == null ? '' : v)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-module.exports = { BRAND, COLORS, FONT, FONT_DISPLAY, siteUrl, fromAddress, money, escapeHtml };
+module.exports = { BRAND, COLORS, FONT, FONT_DISPLAY, REFUND_COPY, siteUrl, fromAddress, money, escapeHtml };

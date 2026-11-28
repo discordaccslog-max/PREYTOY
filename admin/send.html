@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Send email – PawGlow Toys admin</title>
+  <title>Admin – PawGlow Toys</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,11 +41,42 @@
     <!-- App -->
     <div id="app" hidden>
       <div class="ad-tabs" role="tablist">
-        <button role="tab" id="tab-send" aria-controls="pane-send" aria-selected="true" class="on">Send Tracking</button>
-        <button role="tab" id="tab-log" aria-controls="pane-log" aria-selected="false">Sent Tracking <span class="ad-count" id="log-count">0</span></button>
+        <button role="tab" id="tab-orders" aria-controls="pane-orders" aria-selected="true" class="on">Orders <span class="ad-count" id="orders-count">0</span></button>
+        <button role="tab" id="tab-sent" aria-controls="pane-sent" aria-selected="false">Sent <span class="ad-count" id="sent-count">0</span></button>
+        <button role="tab" id="tab-manual" aria-controls="pane-manual" aria-selected="false">Manual Send</button>
       </div>
 
-      <section id="pane-send" role="tabpanel" aria-labelledby="tab-send">
+      <!-- ============ ORDERS TAB ============ -->
+      <section id="pane-orders" role="tabpanel" aria-labelledby="tab-orders">
+        <div class="orders-toolbar">
+          <h2 class="orders-title">Orders</h2>
+          <div class="orders-controls">
+            <div class="orders-search">
+              <input type="search" id="orders-search" placeholder="Search email or order #" autocomplete="off">
+            </div>
+            <select id="orders-filter" aria-label="Filter orders">
+              <option value="all" selected>All orders</option>
+              <option value="needs">Needs tracking</option>
+              <option value="sent">Tracking sent</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="orders-refresh" aria-label="Refresh orders">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div class="orders-diag" id="orders-diag" hidden></div>
+        <div id="orders-list"></div>
+        <p class="orders-footnote">Orders are removed from this list once their follow-up email has been sent (terminal step); the Sent tab keeps the full per-device history.</p>
+      </section>
+
+      <!-- ============ SENT TAB ============ -->
+      <section id="pane-sent" role="tabpanel" aria-labelledby="tab-sent" hidden>
+        <p class="pane-lede">Tracking emails you've sent from this device. Follow-up and refund-approved actions still work from here.</p>
+        <div id="sent-list"></div>
+      </section>
+
+      <!-- ============ MANUAL SEND TAB ============ -->
+      <section id="pane-manual" role="tabpanel" aria-labelledby="tab-manual" hidden>
+        <p class="pane-lede">Fallback form for orders not in storage (pre-upgrade orders, orphans). The Orders tab is the primary path.</p>
         <form id="tracking-form" class="ad-form" novalidate>
           <div class="fl">
             <input id="t-email" name="email" type="email" placeholder=" " autocomplete="off" required>
@@ -87,11 +118,10 @@
           <p class="ad-msg" id="send-msg" role="status" hidden></p>
         </form>
       </section>
-
-      <section id="pane-log" role="tabpanel" aria-labelledby="tab-log" hidden>
-        <div id="log-list"></div>
-      </section>
     </div>
+
+    <!-- Floating toast slot -->
+    <div class="ad-toasts" id="ad-toasts" aria-live="polite" aria-atomic="false"></div>
   </main>
 </body>
 </html>

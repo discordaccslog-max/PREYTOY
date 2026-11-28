@@ -4,6 +4,7 @@
 const crypto = require('crypto');
 const { readJson, sendEmail, isEmail } = require('../_lib/email');
 const { tracking, followup, refundApproved, CARRIER_URL } = require('../_lib/templates');
+const { updateOrder, deleteOrder } = require('../_lib/orders');
 
 function keyMatches(given) {
   const expected = process.env.ADMIN_EMAIL_KEY;
@@ -58,7 +59,32 @@ module.exports = async function handler(req, res) {
   try {
     const { subject, html } = tpl.build(body);
     const sent = await sendEmail({ to: String(body.email).trim(), subject, html });
-    return res.status(200).json({ ok: true, id: sent.id, subject });
+
+    // Terminal step: lost-in-transit → clear the record so storage doesn't
+    // grow forever. Non-terminal templates get patched in place instead.
+    let archived = false;
+    const orderNumber = body.orderNumber ? String(body.orderNumber).trim() : '';
+    if (orderNumber) {
+      try {
+        if (body.template === 'followup') {
+          const out = await deleteOrder(orderNumber);
+          archived = !!out.ok;
+        } else if (body.template === 'tracking') {
+          await updateOrder(orderNumber, {
+            tracking: {
+              carrier: CARRIER_URL[body.carrier] ? body.carrier : 'USPS',
+              number: String(body.trackingNumber).trim(),
+              sentAt: new Date().toISOString(),
+              emailId: sent.id,
+            },
+          });
+        }
+      } catch (err) {
+        console.error(`admin/send-email (${body.template}) post-send persist failed:`, err.message);
+      }
+    }
+
+    return res.status(200).json({ ok: true, id: sent.id, subject, archived });
   } catch (err) {
     console.error(`admin/send-email (${body.template}) failed:`, err.message, err.detail || '');
     const status = err.code === 'NO_API_KEY' ? 503 : 502;

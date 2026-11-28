@@ -4,6 +4,7 @@
 
 const { readJson, sendEmail, isEmail } = require('./_lib/email');
 const { confirmation } = require('./_lib/templates');
+const { saveOrder } = require('./_lib/orders');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -28,6 +29,15 @@ module.exports = async function handler(req, res) {
   try {
     const { subject, html } = confirmation(order);
     const sent = await sendEmail({ to: order.email.trim(), subject, html });
+
+    // Persist the order so the admin Orders tab can see it. Not fatal if it
+    // fails — the email already went, that's the main job.
+    try {
+      await saveOrder(order);
+    } catch (err) {
+      console.error('send-confirmation: saveOrder threw:', err.message);
+    }
+
     return res.status(200).json({ ok: true, id: sent.id });
   } catch (err) {
     console.error('send-confirmation failed:', err.message, err.detail || '');

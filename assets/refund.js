@@ -81,17 +81,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const values = () => ({
-    orderId: $('orderId').value.trim(),
+    orderNumber: $('orderId').value.trim(),
     firstName: $('firstName').value.trim(),
     lastName: $('lastName').value.trim(),
     email: $('email').value.trim(),
     reason: $('reason').value,
+    website: $('rf-website') ? $('rf-website').value : '',
   });
 
   function renderSummary() {
     const v = values();
     $('rf-summary').innerHTML = [
-      ['Order ID', v.orderId],
+      ['Order ID', v.orderNumber],
       ['Name', `${v.firstName} ${v.lastName}`],
       ['Email', v.email],
       ['Reason', v.reason || 'Not given'],
