@@ -1,13 +1,9 @@
 /* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
 
 const GALLERY = [
-  { src: 'img/dog-orange', alt: `${STORE.product.short} projector in Orange, a puppy-paw shape with floppy ears on a white base`, color: 'orange' },
-  { src: 'img/dog-red', alt: `${STORE.product.short} projector in Red, a puppy-paw shape with floppy ears on a white base`, color: 'red' },
-  { src: 'img/dog-blue', alt: `${STORE.product.short} projector in Blue, a puppy-paw shape with floppy ears on a white base`, color: 'blue' },
-  { src: 'img/dog-life-orange', alt: 'Golden retriever stalking orange projected squirrels on a living room rug', color: 'orange' },
-  { src: 'img/dog-life-blue', alt: 'Labrador bounding toward blue glowing holes on the carpet', color: 'blue' },
-  { src: 'img/dog-life-red', alt: 'German shepherd pouncing on red projected squirrels', color: 'red' },
-  { src: 'img/dog-review-4', alt: 'Small brown dog sniffing orange squirrels projected across a wooden floor', color: 'orange' },
+  { src: 'img/dog-orange', alt: `Short-haired dog pawing at orange glowing holes and squirrels projected by the ${STORE.product.short} in Orange`, color: 'orange' },
+  { src: 'img/dog-red', alt: `Brindle dog crouching to chase red projected squirrels from the ${STORE.product.short} in Red in a hallway`, color: 'red' },
+  { src: 'img/dog-blue', alt: `Bernese mountain dog watching blue projected squirrels from the ${STORE.product.short} in Blue on a living-room rug`, color: 'blue' },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
