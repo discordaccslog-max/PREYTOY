@@ -48,7 +48,7 @@ const siteUrl = () => (
   process.env.NEXT_PUBLIC_SITE_URL
   || process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
-  || 'https://preytoy.vercel.app'
+  || `https://www.${BRAND.domain}`
 ).replace(/\/$/, '');
 
 const fromAddress = () => process.env.PAWGLOW_FROM_EMAIL || `${BRAND.name} <orders@${BRAND.domain}>`;
