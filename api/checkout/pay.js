@@ -15,7 +15,7 @@ const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const PRICING = {
   unitPrice: 3.99,
   addonPrice: 5.00,
-  expressShipping: 12.99,
+  expressShipping: 14.95,
   codes: { WELCOME5: 5 },
 };
 

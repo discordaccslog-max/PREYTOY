@@ -25,22 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const arrival = (m) => (m.id === 'express' ? est.express : est.standard);
   function renderShipping() {
     $('ship-options').innerHTML = methods.map((m) => {
+      const [a, b] = arrival(m);
       const on = co.ship === m.id;
       return `
       <button type="button" class="ship-card ${on ? 'on' : ''}" role="radio" aria-checked="${on}" data-ship="${m.id}" tabindex="${on ? 0 : -1}">
-        <span class="radio ${on ? 'on' : ''}">${icon('check')}</span>
+        <span class="ship-ico">${icon(m.id === 'express' ? 'zap' : 'truck')}</span>
         <span class="ship-body">
-          <span class="ship-top">
-            <strong>${m.name}</strong>
-            ${m.badge ? `<span class="ship-badge">${m.badge}</span>` : ''}
-          </span>
-          <span class="ship-line">${Delivery.windowText(m)}</span>
-          <span class="ship-line ship-check">${icon('check')}Tracking number provided</span>
+          <span class="ship-top"><strong>${m.name}</strong>${m.price ? `<span class="ship-price">${money(m.price)}</span>` : '<span class="ship-free">FREE</span>'}</span>
+          <span class="ship-line">${Delivery.windowText(m)} · ${m.carrier}</span>
+          <span class="ship-line">Estimated arrival: <b>${Delivery.range(a, b, Delivery.fmtLong)}</b></span>
+          <span class="ship-line">Tracking number provided</span>
         </span>
-        <span class="ship-right">
-          ${m.logo ? `<img class="ship-logo" src="${m.logo}" alt="${m.carrier}" width="80" height="32">` : ''}
-          <span class="ship-price-col">${m.price ? `<span class="ship-price">${money(m.price)}</span>` : '<span class="ship-free">FREE</span>'}</span>
-        </span>
+        <span class="radio ${on ? 'on' : ''}">${icon('check')}</span>
       </button>`;
     }).join('');
     const [a, b] = arrival(methods.find((m) => m.id === co.ship));
