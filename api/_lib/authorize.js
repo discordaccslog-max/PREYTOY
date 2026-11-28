@@ -79,9 +79,11 @@ async function chargeOpaque({ opaqueData, order }) {
           invoiceNumber: String(order.invoiceNumber || '').slice(0, 20),
           description: String(order.description || '').slice(0, 255),
         },
+        // Order matters: Authorize.net's XSD requires `customer` BEFORE `billTo`
+        // BEFORE `shipTo`. The JSON API serializes to XML in the given key order.
+        customer: order.email ? { email: order.email } : undefined,
         billTo: order.billTo || undefined,
         shipTo: order.shipTo || undefined,
-        customer: order.email ? { email: order.email } : undefined,
       },
     },
   };
