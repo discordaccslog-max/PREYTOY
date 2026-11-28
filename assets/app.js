@@ -16,7 +16,7 @@ const STORE = {
     title: 'PawGlow 3D Dog Projector',
     short: 'PawGlow',
     tagline: 'A squirrel hunt for your dog',
-    price: 37.99,
+    price: 3.99,
     compareAt: 64.99,
     colors: [
       { id: 'orange', name: 'Orange', hex: '#F07A1F', img: 'img/dog-orange' },
@@ -33,7 +33,7 @@ const STORE = {
     cutoffHour: 14, // 2 PM in the shopper's own timezone
     processingDays: 1,
     standard: { id: 'standard', name: 'Standard USPS Shipping', carrier: 'USPS', price: 0, min: 3, max: 4, logo: 'img/carriers/usps.webp' },
-    express: { id: 'express', name: 'Express FedEx Shipping', carrier: 'FedEx', price: 5.99, min: 1, max: 3, logo: 'img/carriers/fedex.webp', badge: 'FASTEST' },
+    express: { id: 'express', name: 'Express FedEx Shipping', carrier: 'FedEx', price: 12.99, min: 1, max: 3, logo: 'img/carriers/fedex.webp', badge: 'FASTEST' },
   },
   sale: { name: 'Black Friday', end: new Date(2026, 10, 30, 23, 59, 59) },
 };
