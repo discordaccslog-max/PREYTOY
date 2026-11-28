@@ -9,10 +9,9 @@ const BRAND = {
   wordmark: ['PAWGLOW', 'TOYS'],
   domain: 'pawglowtoys.com',
   supportEmail: 'hello@pawglowtoys.com',
-  // Reserved 555-01xx range: swap for the real support line before going live.
-  supportPhone: '+1 (555) 014-7732',
-  supportPhoneRaw: '+15550147732',
-  supportHours: 'Monday to Friday, replies within 1 business day',
+  supportPhone: '(954) 289-1648',
+  supportPhoneRaw: '+19542891648',
+  supportHours: 'Available via text only, 24/7',
   returnsDays: 30,
   refundBankDays: 14,
   storeCredit: 50,

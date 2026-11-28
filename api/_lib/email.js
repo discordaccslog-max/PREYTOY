@@ -30,7 +30,7 @@ function footer() {
         <tr>
           <td style="padding:26px 28px;font-family:${FONT};color:${COLORS.footerText};font-size:14px;line-height:1.6">
             <p style="margin:0 0 4px;color:#ffffff;font-size:15px;font-weight:700">Need a hand?</p>
-            <p style="margin:0 0 16px">Our support team is here ${escapeHtml(BRAND.supportHours)}.</p>
+            <p style="margin:0 0 16px">${escapeHtml(BRAND.supportHours)} &mdash; text us for the fastest reply.</p>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="background:${COLORS.accent};border-radius:8px">
