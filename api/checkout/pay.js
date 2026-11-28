@@ -13,7 +13,7 @@ const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
 // Pricing truth — must match the client's STORE in assets/app.js.
 const PRICING = {
-  unitPrice: 3.99,
+  unitPrice: 37.99,
   addonPrice: 5.00,
   expressShipping: 14.95,
   codes: { WELCOME5: 5 },

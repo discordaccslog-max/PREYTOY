@@ -22,7 +22,7 @@ body.admin { background: var(--bg-soft); }
 
 .ad-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; }
 .ad-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.fl-area textarea { width: 100%; padding: 24px 14px 8px; border: 1px solid #d6d3cd; border-radius: var(--radius-sm); background: #fff; font: inherit; font-size: 15px; color: var(--ink); resize: vertical; }
+.fl-area textarea { width: 100%; padding: 24px 14px 8px; border: 1px solid #d6d3cd; border-radius: var(--radius-sm); background: #fff; font: inherit; font-size: 16px; color: var(--ink); resize: vertical; }
 .fl-area textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .fl-area label { top: 12px; }
 .ad-msg { font-size: 14px; border-radius: var(--radius-sm); padding: 12px 14px; }
