@@ -138,11 +138,11 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('change', () => { if (el.closest('.fl')?.classList.contains('invalid')) validate(el); });
   });
 
-  function placeOrder(payment) {
+  function buildOrder(payment = '') {
     const c = calc();
     const fd = new FormData(form);
     const m = methods.find((x) => x.id === co.ship);
-    const order = {
+    return {
       number: `PG-${Math.floor(10000 + Math.random() * 90000)}`,
       placed: new Date().toISOString(),
       productTitle: P.title,
@@ -151,33 +151,131 @@ document.addEventListener('DOMContentLoaded', () => {
       first: fd.get('first') || '',
       last: fd.get('last') || '',
       phone: fd.get('phone') || '',
+      billTo: {
+        firstName: fd.get('first') || '',
+        lastName: fd.get('last') || '',
+        address: [fd.get('address1'), fd.get('address2')].filter(Boolean).join(' ').trim(),
+        city: fd.get('city') || '',
+        state: fd.get('state') || '',
+        zip: fd.get('zip') || '',
+      },
       address: fd.get('address1') ? [fd.get('first') + ' ' + fd.get('last'), fd.get('address1'), fd.get('address2'), `${fd.get('city')}, ${fd.get('state')} ${fd.get('zip')}`, 'United States'].filter(Boolean) : null,
       lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.color(l.color).name, img: Cart.color(l.color).img, price: round2(l.qty * P.price) })),
-      addons: c.addons.map((a) => ({ name: a.name, price: a.price })),
+      addons: c.addons.map((a) => ({ id: a.id, name: a.name, price: a.price })),
       ship: { id: m.id, name: m.name, carrier: m.carrier, price: m.price, window: Delivery.windowText(m) },
       totals: { subtotal: c.subtotal, compare: c.compare, saleOff: c.saleOff, saleLabel: `${saleWindow().label} discount (${salePct()}% off)`, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
     };
+  }
+
+  /** Stash the order for thank-you.html + Cart.clear + redirect.
+      `alreadySent` = true means the server already fired the confirmation
+      email, so the thank-you page should NOT retry it. */
+  function finaliseOrder(order, { alreadySent = false } = {}) {
     try { sessionStorage.setItem('pt-order', JSON.stringify(order)); } catch { /* ignore */ }
     try { localStorage.setItem('pt-last-order', JSON.stringify(order)); } catch { /* ignore */ }
-    // Stash for the confirmation email, and clear the sent flag so every order sends.
     try {
-      localStorage.setItem('pawglow_pending_order', JSON.stringify(order));
-      sessionStorage.removeItem('pawglow_pending_order_sent');
+      if (alreadySent) {
+        // Mark as sent so the thank-you page skips its own retry.
+        localStorage.removeItem('pawglow_pending_order');
+        sessionStorage.setItem('pawglow_pending_order_sent', 'true');
+      } else {
+        // Express path: no server send happened, let thank-you fire the email.
+        localStorage.setItem('pawglow_pending_order', JSON.stringify(order));
+        sessionStorage.removeItem('pawglow_pending_order_sent');
+      }
     } catch { /* ignore */ }
     Cart.clear();
     location.href = 'thank-you.html';
   }
 
-  form.addEventListener('submit', (e) => {
+  /* ---- Authorize.net Accept.js integration ------------------------- */
+  let acceptConfig = null;
+  let acceptLoaded = null;
+  async function loadAccept() {
+    if (acceptLoaded) return acceptLoaded;
+    acceptLoaded = (async () => {
+      const res = await fetch('/api/checkout/config', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Could not load payment config');
+      acceptConfig = await res.json();
+      if (!acceptConfig.ready) {
+        throw new Error(`Payment is not set up. Missing env var${acceptConfig.missing.length > 1 ? 's' : ''}: ${acceptConfig.missing.join(', ')}`);
+      }
+      // Inject the Accept.js script for the matching environment.
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = acceptConfig.acceptJsUrl;
+        s.charset = 'utf-8';
+        s.onload = () => (window.Accept ? resolve() : reject(new Error('Accept.js loaded but Accept global is missing')));
+        s.onerror = () => reject(new Error('Could not load Accept.js'));
+        document.head.appendChild(s);
+      });
+    })();
+    return acceptLoaded;
+  }
+
+  function tokenizeCard() {
+    return new Promise((resolve, reject) => {
+      const [mm, yyRaw = ''] = $('cc-exp').value.split('/').map((s) => s.trim());
+      const yy = yyRaw.length === 2 ? `20${yyRaw}` : yyRaw;
+      window.Accept.dispatchData({
+        authData: { apiLoginID: acceptConfig.apiLoginID, clientKey: acceptConfig.clientKey },
+        cardData: {
+          cardNumber: $('cc-number').value.replace(/\s+/g, ''),
+          month: mm,
+          year: yy,
+          cardCode: $('cc-csc').value.trim(),
+          fullName: $('cc-name').value.trim(),
+        },
+      }, (response) => {
+        if (response.messages.resultCode === 'Ok') return resolve(response.opaqueData);
+        const msg = response.messages.message?.[0];
+        reject(new Error(msg?.text || 'Could not validate card details'));
+      });
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const bad = fields.filter((el) => !validate(el));
     if (bad.length) { bad[0].focus(); return; }
+
     const btn = $('pay-btn');
+    const label = $('pay-label');
+    const originalLabel = label.textContent;
     btn.disabled = true;
-    $('pay-label').textContent = 'Processing…';
-    setTimeout(() => placeOrder('Credit card'), 900);
+
+    try {
+      label.textContent = 'Checking payment…';
+      await loadAccept();
+
+      label.textContent = 'Validating card…';
+      const opaqueData = await tokenizeCard();
+
+      label.textContent = 'Processing payment…';
+      const order = buildOrder('Credit card');
+      const res = await fetch('/api/checkout/pay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ opaqueData, order, billing: order.billTo }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `Payment failed (${res.status})`);
+
+      // Server charged, saved and emailed. Use the server-returned order
+      // (it has the transaction stamps) and tell thank-you not to re-email.
+      finaliseOrder(data.order, { alreadySent: true });
+    } catch (err) {
+      btn.disabled = false;
+      label.textContent = originalLabel;
+      alert(err.message || 'Could not process your payment. Please try again.');
+    }
   });
-  form.querySelectorAll('[data-express]').forEach((b) => b.addEventListener('click', () => placeOrder(b.dataset.express)));
+
+  // Express buttons remain demo-only (no real payment processor behind them).
+  form.querySelectorAll('[data-express]').forEach((b) => b.addEventListener('click', () => {
+    const order = buildOrder(b.dataset.express);
+    finaliseOrder(order, { alreadySent: false });
+  }));
 
   /* ---- trust content in the summary + above Pay ---- */
   $('sum-trust').innerHTML = `
