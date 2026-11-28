@@ -200,15 +200,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!acceptConfig.ready) {
         throw new Error(`Payment is not set up. Missing env var${acceptConfig.missing.length > 1 ? 's' : ''}: ${acceptConfig.missing.join(', ')}`);
       }
-      // Inject the Accept.js script for the matching environment.
-      await new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = acceptConfig.acceptJsUrl;
-        s.charset = 'utf-8';
-        s.onload = () => (window.Accept ? resolve() : reject(new Error('Accept.js loaded but Accept global is missing')));
-        s.onerror = () => reject(new Error('Could not load Accept.js'));
-        document.head.appendChild(s);
-      });
+      // Inject the Accept.js script (idempotent — skipped if the <script> tag
+      // in checkout.html already loaded it, or if a previous call did).
+      if (!document.querySelector(`script[src="${acceptConfig.acceptJsUrl}"]`)) {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = acceptConfig.acceptJsUrl;
+          s.charset = 'utf-8';
+          s.onload = resolve;
+          s.onerror = () => reject(new Error(`Could not load Accept.js from ${acceptConfig.acceptJsUrl}`));
+          document.head.appendChild(s);
+        });
+      }
+      // Accept.js lazy-loads AcceptCore.js after its own onload fires, so
+      // window.Accept.dispatchData may not be available immediately. Poll for
+      // up to 8s before giving up.
+      const start = Date.now();
+      while (!window.Accept || typeof window.Accept.dispatchData !== 'function') {
+        if (Date.now() - start > 8000) throw new Error('Accept.js is still loading. Please retry in a moment.');
+        await new Promise((r) => setTimeout(r, 100));
+      }
     })();
     return acceptLoaded;
   }

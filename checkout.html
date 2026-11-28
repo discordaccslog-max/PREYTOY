@@ -14,8 +14,11 @@
   <link rel="stylesheet" href="assets/checkout.css">
   <script src="assets/app.js" defer></script>
   <script src="assets/checkout.js" defer></script>
-  <!-- Accept.js loads dynamically from assets/checkout.js once /api/checkout/config
-       tells us which environment URL to use (sandbox vs production). -->
+  <!-- Authorize.net Accept.js (sandbox). Loading up-front avoids the race
+       between Accept.js's own lazy-load of AcceptCore.js and the customer
+       clicking Pay. If you flip AUTHORIZENET_ENV to production, also swap
+       jstest.authorize.net → js.authorize.net below. -->
+  <script src="https://jstest.authorize.net/v1/Accept.js" charset="utf-8"></script>
 </head>
 <body class="checkout-page">
   <header class="co-header">
