@@ -1,0 +1,74 @@
+/* Refund request page. Uses the site tokens and the checkout field styles. */
+
+.rf { max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* progress indicator */
+.rf-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 32px; }
+.rf-steps li { position: relative; display: grid; justify-items: center; gap: 8px; }
+.rf-steps li::before { content: ''; position: absolute; top: 17px; left: -50%; right: 50%; height: 2px; background: var(--line); z-index: 0; }
+.rf-steps li:first-child::before { display: none; }
+.rf-steps li.done::before, .rf-steps li.active::before { background: var(--accent); }
+.rf-dot { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; transition: background-color .25s, border-color .25s, color .25s; }
+.rf-steps li.active .rf-dot { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.rf-steps li.done .rf-dot { background: #fff; border-color: var(--accent); color: var(--accent-ink); }
+.rf-steps li.done .rf-dot::after { content: '✓'; font-size: 17px; line-height: 1; }
+.rf-steps li.done .rf-dot { font-size: 0; }
+.rf-step-name { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.rf-steps li.active .rf-step-name, .rf-steps li.done .rf-step-name { color: var(--ink); }
+
+/* card + panels */
+.rf-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.rf-panel { display: grid; gap: 16px; animation: rfUp .45s var(--ease) both; }
+@keyframes rfUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rf-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.05; text-transform: uppercase; }
+.rf-lead { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin-top: -6px; }
+.rf-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* eligibility notice */
+.rf-eligible { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: var(--ok-bg); border-radius: var(--radius-sm); }
+.rf-eligible svg { width: 24px; height: 24px; flex: none; color: var(--ok); margin-top: 1px; }
+.rf-eligible p { font-size: 15px; line-height: 1.55; color: #0f5c2e; }
+.rf-eligible strong { font-weight: 700; }
+
+/* actions */
+.rf-actions { display: flex; gap: 12px; margin-top: 8px; }
+.rf-actions .btn { flex: 1; }
+.rf-actions-end { justify-content: flex-end; }
+.rf-actions-end .btn { flex: 0 0 auto; min-width: 180px; }
+.rf-submit-err { font-size: 14px; color: var(--sale); background: var(--sale-bg); border-radius: var(--radius-sm); padding: 12px 14px; }
+
+/* review summary */
+.rf-summary { margin: 0; display: grid; }
+.rf-summary > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rf-summary > div:first-child { border-top: 1px solid var(--line); }
+.rf-summary dt { color: var(--muted); font-size: 14px; }
+.rf-summary dd { margin: 0; font-weight: 600; font-size: 15px; text-align: right; word-break: break-word; }
+
+/* confirmation */
+.rf-done { justify-items: center; text-align: center; }
+.rf-done .rf-lead { max-width: 52ch; }
+.rf-check { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--ok); color: var(--ok); display: grid; place-items: center; }
+.rf-check svg { width: 32px; height: 32px; }
+.rf-note { text-align: left; background: var(--bg-soft); border-left: 3px solid var(--line-strong); border-radius: var(--radius-sm); padding: 16px 18px; }
+.rf-note p { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+.rf-credit { display: flex; align-items: flex-start; gap: 12px; text-align: left; background: var(--bg-tint); border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; }
+.rf-credit svg { width: 24px; height: 24px; flex: none; color: var(--accent-ink); margin-top: 1px; }
+.rf-credit p { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.rf-done .rf-actions { width: 100%; justify-content: center; margin-top: 4px; }
+
+@media (max-width: 599px) {
+  .rf { padding: 28px 16px 64px; }
+  .rf-card { padding: 22px 18px; }
+  .rf-row-2 { grid-template-columns: 1fr; }
+  .rf-steps { margin-bottom: 26px; }
+  .rf-dot { width: 32px; height: 32px; font-size: 13px; }
+  .rf-steps li::before { top: 15px; }
+  .rf-step-name { font-size: 10.5px; letter-spacing: .04em; }
+  .rf-actions { flex-direction: column-reverse; }
+  .rf-actions-end .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-panel { animation: none; }
+  .rf-dot { transition: none; }
+}

@@ -1,0 +1,51 @@
+/* Internal admin page. Reuses the site tokens and checkout field styles. */
+
+body.admin { background: var(--bg-soft); }
+.ad-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.ad-header { background: #fff; border-bottom: 1px solid var(--line); }
+.ad-header .ad-wrap { display: flex; align-items: center; gap: 12px; height: 72px; }
+.ad-badge { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ad-lock { margin-left: auto; }
+.ad-main { padding: 32px 20px 80px; }
+
+.ad-lockscreen { max-width: 420px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
+.ad-lockscreen h1 { font-family: var(--font-display); font-size: 30px; text-transform: uppercase; }
+.ad-lockscreen p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.ad-lockscreen form { display: grid; gap: 12px; }
+.ad-err { font-size: 14px; color: var(--sale); background: var(--sale-bg); border-radius: var(--radius-sm); padding: 10px 12px; }
+
+.ad-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.ad-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 16px; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.ad-tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
+.ad-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--line); color: var(--ink); font-size: 12px; font-weight: 700; }
+.ad-tabs button.on .ad-count { background: var(--accent); }
+
+.ad-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; }
+.ad-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fl-area textarea { width: 100%; padding: 24px 14px 8px; border: 1px solid #d6d3cd; border-radius: var(--radius-sm); background: #fff; font: inherit; font-size: 15px; color: var(--ink); resize: vertical; }
+.fl-area textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.fl-area label { top: 12px; }
+.ad-msg { font-size: 14px; border-radius: var(--radius-sm); padding: 12px 14px; }
+.ad-msg.ok { color: var(--ok); background: var(--ok-bg); }
+.ad-msg.err { color: var(--sale); background: var(--sale-bg); }
+
+.ad-entry { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; display: grid; gap: 12px; }
+.ad-entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ad-entry-top strong { font-size: 15.5px; word-break: break-all; }
+.ad-entry-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ad-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); }
+.ad-meta b { color: var(--ink); font-weight: 600; }
+.ad-entry-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); }
+.ad-entry-actions .btn { min-height: 44px; padding: 0 14px; font-size: 13px; }
+.ad-entry-actions .link-btn { margin-left: auto; }
+.ad-sent { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ok); }
+.ad-row-msg { font-size: 13px; }
+.ad-row-msg.err { color: var(--sale); }
+.ad-empty { background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 40px 24px; text-align: center; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 599px) {
+  .ad-row-2 { grid-template-columns: 1fr; }
+  .ad-form { padding: 18px; }
+  .ad-entry-actions .btn { flex: 1; }
+  .ad-entry-actions .link-btn { margin-left: 0; width: 100%; text-align: center; }
+}

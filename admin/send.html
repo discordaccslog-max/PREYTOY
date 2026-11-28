@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send email – PawGlow Toys admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/checkout.css">
+  <link rel="stylesheet" href="../assets/admin.css">
+  <script src="../assets/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="ad-header">
+    <div class="ad-wrap">
+      <a class="logo" href="../index.html"><span class="logo-word">PAWGLOW<span class="logo-suffix">Toys</span></span></a>
+      <span class="ad-badge">Admin</span>
+      <button type="button" class="link-btn ad-lock" id="lock-btn" hidden>Lock</button>
+    </div>
+  </header>
+
+  <main class="ad-wrap ad-main" id="main">
+    <!-- Lock screen -->
+    <section class="ad-lockscreen" id="lockscreen">
+      <h1>Enter admin key</h1>
+      <p>This page sends email to real customers. Your key is stored in this browser only.</p>
+      <form id="unlock-form">
+        <div class="fl">
+          <input id="admin-key" type="password" placeholder=" " autocomplete="current-password">
+          <label for="admin-key">Admin key</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </form>
+      <p class="ad-err" id="lock-err" role="alert" hidden></p>
+    </section>
+
+    <!-- App -->
+    <div id="app" hidden>
+      <div class="ad-tabs" role="tablist">
+        <button role="tab" id="tab-send" aria-controls="pane-send" aria-selected="true" class="on">Send Tracking</button>
+        <button role="tab" id="tab-log" aria-controls="pane-log" aria-selected="false">Sent Tracking <span class="ad-count" id="log-count">0</span></button>
+      </div>
+
+      <section id="pane-send" role="tabpanel" aria-labelledby="tab-send">
+        <form id="tracking-form" class="ad-form" novalidate>
+          <div class="fl">
+            <input id="t-email" name="email" type="email" placeholder=" " autocomplete="off" required>
+            <label for="t-email">Customer email *</label>
+            <p class="fl-err" data-err="t-email">Enter a valid email address</p>
+          </div>
+          <div class="ad-row-2">
+            <div class="fl">
+              <input id="t-first" name="firstName" placeholder=" " autocomplete="off">
+              <label for="t-first">First name</label>
+            </div>
+            <div class="fl">
+              <input id="t-order" name="orderNumber" placeholder=" " autocomplete="off">
+              <label for="t-order">Order number</label>
+            </div>
+          </div>
+          <div class="ad-row-2">
+            <div class="fl fl-select">
+              <select id="t-carrier" name="carrier">
+                <option selected>USPS</option><option>FedEx</option><option>UPS</option><option>DHL</option>
+              </select>
+              <label for="t-carrier">Carrier</label>
+            </div>
+            <div class="fl">
+              <input id="t-tracking" name="trackingNumber" placeholder=" " autocomplete="off" required>
+              <label for="t-tracking">Tracking number *</label>
+              <p class="fl-err" data-err="t-tracking">Enter the tracking number</p>
+            </div>
+          </div>
+          <div class="fl">
+            <input id="t-eta" name="estimatedDelivery" placeholder=" " autocomplete="off">
+            <label for="t-eta">Estimated delivery</label>
+          </div>
+          <div class="fl fl-area">
+            <textarea id="t-address" name="shippingAddress" rows="3" placeholder=" "></textarea>
+            <label for="t-address">Shipping address</label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="send-btn">Send tracking email</button>
+          <p class="ad-msg" id="send-msg" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="pane-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <div id="log-list"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

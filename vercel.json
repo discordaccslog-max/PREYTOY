@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/refund-request", "destination": "/refund-request.html" },
+    { "source": "/admin/send", "destination": "/admin/send.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(admin|refund-request)(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}

@@ -22,7 +22,40 @@
   <main id="main" class="ty"></main>
 
   <script>
+    /* Fire the confirmation email once per order. Silent either way — the
+       confirmation is a nice-to-have, and a failed send stays queued so a
+       reload retries it. */
+    async function sendConfirmation() {
+      const PENDING = 'pawglow_pending_order';
+      const SENT = 'pawglow_pending_order_sent';
+      let order;
+      try {
+        const raw = localStorage.getItem(PENDING);
+        if (!raw) return;
+        if (sessionStorage.getItem(SENT) === 'true') return;
+        order = JSON.parse(raw);
+      } catch { return; }
+
+      if (Date.now() - new Date(order.placed).getTime() > 3600000) {
+        try { localStorage.removeItem(PENDING); } catch { /* ignore */ }
+        return;
+      }
+      try {
+        const res = await fetch('/api/send-confirmation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order),
+        });
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.status);
+        sessionStorage.setItem(SENT, 'true');
+        localStorage.removeItem(PENDING);
+      } catch (err) {
+        console.warn('Confirmation email not sent (will retry on reload):', err.message || err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      sendConfirmation();
       const main = document.getElementById('main');
       let o = null;
       try { o = JSON.parse(sessionStorage.getItem('pt-order')) || JSON.parse(localStorage.getItem('pt-last-order')); } catch { o = null; }

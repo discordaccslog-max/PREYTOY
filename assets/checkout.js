@@ -143,8 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const fd = new FormData(form);
     const m = methods.find((x) => x.id === co.ship);
     const order = {
-      number: `PT-${Math.floor(10000 + Math.random() * 90000)}`,
+      number: `PG-${Math.floor(10000 + Math.random() * 90000)}`,
       placed: new Date().toISOString(),
+      productTitle: P.title,
       payment,
       email: fd.get('email') || '',
       first: fd.get('first') || '',
@@ -156,6 +157,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     try { sessionStorage.setItem('pt-order', JSON.stringify(order)); } catch { /* ignore */ }
     try { localStorage.setItem('pt-last-order', JSON.stringify(order)); } catch { /* ignore */ }
+    // Stash for the confirmation email, and clear the sent flag so every order sends.
+    try {
+      localStorage.setItem('pawglow_pending_order', JSON.stringify(order));
+      sessionStorage.removeItem('pawglow_pending_order_sent');
+    } catch { /* ignore */ }
     Cart.clear();
     location.href = 'thank-you.html';
   }
