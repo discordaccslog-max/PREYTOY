@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderCarousel() {
     page = Math.max(0, Math.min(page, pages() - 1));
     rtrack.style.transform = `translateX(-${page * 100}%)`;
-    $('rev-pos').textContent = `${page + 1} / ${STORE.reviewCount.toLocaleString('en-US')}`;
+    $('rev-pos').textContent = `${page + 1} / ${STORE.carouselTotal.toLocaleString('en-US')} reviews`;
     $('rev-prev').disabled = page === 0;
     $('rev-next').disabled = page >= pages() - 1;
     [...rtrack.children].forEach((el, i) => {
