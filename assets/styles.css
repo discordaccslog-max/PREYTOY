@@ -558,15 +558,15 @@ main section[id] { scroll-margin-top: 72px; }
 
 /* ---------- Safety promise section ---------- */
 .promise { background: var(--bg-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.promise-hero { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; max-width: 820px; margin: 0 auto 44px; }
+.promise-hero { display: grid; gap: 36px; align-items: center; max-width: 820px; margin: 0 auto 44px; text-align: center; }
 .promise-seal { width: 140px; height: 140px; flex: none; filter: drop-shadow(0 8px 20px rgba(177, 74, 0, .22)); animation: sealIn .7s var(--ease) both; }
 @keyframes sealIn { from { opacity: 0; transform: scale(.85) rotate(-8deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .promise-seal { animation: none; } }
 .promise-copy { display: grid; gap: 10px; }
-.promise-copy .section-title { text-align: left; }
-.promise-copy .section-sub { text-align: left; color: var(--ink-2); }
+.promise-copy .section-title { text-align: center; }
+.promise-copy .section-sub { text-align: center; margin-inline: auto; color: var(--ink-2); }
 
-.promise-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 980px; margin: 0 auto; }
+.promise-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 760px; margin: 0 auto; }
 .promise-points li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; transition: transform .3s var(--ease), box-shadow .3s; }
 .promise-points li:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .promise-ico { width: 48px; height: 48px; border-radius: 50%; background: var(--bg-tint); color: var(--accent-ink); display: grid; place-items: center; }

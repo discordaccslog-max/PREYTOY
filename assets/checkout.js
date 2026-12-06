@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const co = { ship: 'standard', code: null };
 
   $('card-icons').innerHTML = payIconsHTML('pay-icons pay-icons-sm');
-  $('card-icons').querySelectorAll('li').forEach((li, i) => { if (![0, 1, 5, 6].includes(i)) li.remove(); });
   $('state').innerHTML = '<option value="" disabled selected></option>' + US_STATES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
 
@@ -61,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const codeOff = co.code ? Math.min(STORE.discountCodes[co.code], t.subtotal) : 0;
     const ship = methods.find((m) => m.id === co.ship).price;
     const total = round2(t.subtotal + t.addonTotal - codeOff + ship);
-    const saleOff = round2(t.compare - t.subtotal);
-    const saved = round2(saleOff + codeOff);
-    return { ...t, codeOff, ship, total, saleOff, saved };
+    return { ...t, codeOff, ship, total };
   }
 
   function renderSummary() {
@@ -72,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <li class="sum-line">
         <span class="sum-thumb"><img src="${col.img}-480.webp" alt="${P.short} in ${col.name}" width="64" height="64"><span class="sum-qty" aria-label="Quantity ${l.qty}">${l.qty}</span></span>
         <span class="sum-name"><strong>${P.title}</strong><small>${col.name}</small></span>
-        <span class="sum-price"><s>${money(l.qty * P.compareAt)}</s>${money(l.qty * P.price)}</span>
+        <span class="sum-price">${money(l.qty * P.price)}</span>
       </li>`; }).join('') + c.addons.map((a) => `
       <li class="sum-line sum-line-addon">
         <span class="sum-thumb sum-thumb-ico">${icon(a.id === 'protection' ? 'shield-check' : 'circle-check')}</span>
@@ -81,16 +78,12 @@ document.addEventListener('DOMContentLoaded', () => {
       </li>`).join('');
     const items = `${c.qty} item${c.qty === 1 ? '' : 's'}`;
     $('sum-totals').innerHTML = `
-      <div><dt>Subtotal · ${items}</dt><dd>${money(c.compare + c.addonTotal)}</dd></div>
-      ${c.saleOff ? `<div class="save"><dt>${saleWindow().label} discount (${salePct()}% off)</dt><dd>−${money(c.saleOff)}</dd></div>` : ''}
+      <div><dt>Subtotal · ${items}</dt><dd>${money(c.subtotal + c.addonTotal)}</dd></div>
       ${c.codeOff ? `<div class="save"><dt>Discount · ${co.code} <button type="button" class="link-btn" id="code-remove">Remove</button></dt><dd>−${money(c.codeOff)}</dd></div>` : ''}
       <div><dt>Shipping · ${methods.find((m) => m.id === co.ship).name}</dt><dd>${c.ship ? money(c.ship) : 'Free'}</dd></div>
       <div class="sum-arrive"><dt>${icon('truck')}<span class="sr-only">Estimated arrival</span></dt><dd>Arrives ${Delivery.range(...arrival(methods.find((m) => m.id === co.ship)), Delivery.fmtLong)}</dd></div>
-      <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(c.total)}</dd></div>
-      ${c.saved > 0 ? `<div class="saved"><dt>${icon('gift')} Total savings</dt><dd>${money(c.saved)}</dd></div>` : ''}`;
+      <div class="grand"><dt>Total</dt><dd><small>${STORE.currency}</small>${money(c.total)}</dd></div>`;
     $('toggle-total').textContent = money(c.total);
-    $('toggle-save').hidden = !(c.saleOff > 0);
-    $('toggle-save').textContent = `You save ${money(c.saleOff)}`;
     fitSticky();
     $('pay-label').textContent = 'Complete Purchase';
     $('code-remove')?.addEventListener('click', () => { co.code = null; $('discount-msg').textContent = ''; renderSummary(); });
@@ -163,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.color(l.color).name, img: Cart.color(l.color).img, price: round2(l.qty * P.price) })),
       addons: c.addons.map((a) => ({ id: a.id, name: a.name, price: a.price })),
       ship: { id: m.id, name: m.name, carrier: m.carrier, price: m.price, window: Delivery.windowText(m) },
-      totals: { subtotal: c.subtotal, compare: c.compare, saleOff: c.saleOff, saleLabel: `${saleWindow().label} discount (${salePct()}% off)`, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
+      totals: { subtotal: c.subtotal, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },
     };
   }
 
@@ -291,19 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- trust content in the summary + above Pay ---- */
   $('sum-trust').innerHTML = `
     ${guaranteeHTML()}
-    ${tpCardHTML(REVIEWS.find((r) => r.checkoutQuote), 'target="_blank" rel="noopener"', 'tp-card-white')}
     <p class="sum-support">${icon('chat')}<span>Questions? <a href="mailto:${STORE.email}">${STORE.email}</a> · we reply within ${replyText()}</span></p>`;
-  $('co-tp-row').innerHTML = `${tpLogosHTML(84)}<span>${STORE.rating} · ${reviewCountText()} reviews</span>`;
-  $('co-tp-row').setAttribute('aria-label', `Rated ${STORE.rating} out of 5 on Trustpilot from ${reviewCountText()} reviews. Opens reviews in a new tab`);
 
   // keep the summary sticky, but never cut off its bottom when it is taller than the window
   const inner = document.querySelector('.co-summary-inner');
   function fitSticky() { inner.style.top = `${Math.min(24, innerHeight - inner.offsetHeight - 24)}px`; }
   window.addEventListener('resize', fitSticky);
 
-  const cdIds = { name: 'co-sale-name', d: 'co-cd-d', h: 'co-cd-h', m: 'co-cd-m', s: 'co-cd-s' };
-  $('co-sale-pct').textContent = `${salePct()}% off`;
-  renderCountdown(cdIds); setInterval(() => renderCountdown(cdIds), 1000);
 
   renderShipping();
   renderSummary();

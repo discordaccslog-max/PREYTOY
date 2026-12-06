@@ -1,12 +1,9 @@
-/* Product page: gallery, color + quantity selection, countdown, delivery timeline, reviews, FAQ, sticky ATC. */
+/* Product page: gallery, color + quantity selection, delivery timeline, FAQ, sticky ATC. */
 
 const GALLERY = [
   { src: 'img/dog-orange', alt: `${STORE.product.short} projector in Orange, a puppy-paw shape with floppy ears on a white base`, color: 'orange' },
   { src: 'img/dog-red', alt: `${STORE.product.short} projector in Red, a puppy-paw shape with floppy ears on a white base`, color: 'red' },
   { src: 'img/dog-blue', alt: `${STORE.product.short} projector in Blue, a puppy-paw shape with floppy ears on a white base`, color: 'blue' },
-  { src: 'img/dog-life-orange', alt: `Short-haired dog pawing at orange glowing holes and squirrels projected by the ${STORE.product.short}`, color: 'orange' },
-  { src: 'img/dog-life-red', alt: `Brindle dog crouching to chase red projected squirrels down the hallway`, color: 'red' },
-  { src: 'img/dog-life-blue', alt: `Bernese mountain dog watching blue projected squirrels appear across the rug`, color: 'blue' },
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -21,32 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- static values from config ---- */
   $('product-title').textContent = P.title;
   $('price').innerHTML = `${money(P.price)}<small>${STORE.currency}</small>`;
-  $('compare').textContent = money(P.compareAt);
-  $('save-pill').textContent = `Save ${salePct()}%`;
   $('pay-icons').innerHTML = payIconsHTML();
-  const star = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 7.2h7.6l-6.1 4.5 2.3 7.3L12 17l-6.4 4.5 2.3-7.3-6.1-4.5h7.6z"/></svg>';
-  $('tp-stars').innerHTML = [1, 2, 3, 4, 5].map((i) => `<span class="${STORE.rating >= i ? '' : 'half'}">${star}</span>`).join('');
-  $('tp-word').textContent = STORE.ratingWord;
-  $('tp-num').textContent = STORE.rating;
-  $('tp-row').setAttribute('aria-label', `Rated ${STORE.rating} out of 5 on Trustpilot. Read reviews`);
-  $('tp-big-word').textContent = STORE.ratingWord;
-  $('tp-score-meta').innerHTML = `TrustScore <strong>${STORE.rating}</strong> | ${reviewCountText()} reviews`;
-  const totalRatings = STORE.ratingBreakdown.reduce((a, b) => a + b, 0);
-  $('tp-bars').innerHTML = STORE.ratingBreakdown.map((count, i) => {
-    const stars = 5 - i;
-    const pct = Math.round((count / totalRatings) * 100);
-    return `<li><span class="tp-bar-label">${stars}-star</span><span class="tp-bar-track" role="img" aria-label="${pct}% of reviews are ${stars}-star"><span class="tp-bar-fill tps-${stars}" style="width:${(count / totalRatings) * 100}%"></span></span><span class="tp-bar-pct">${pct < 1 ? '<1' : pct}%</span></li>`;
-  }).join('');
   $('trust-ship').textContent = Delivery.windowText(STORE.shipping.standard);
-  if ($('promise-count')) $('promise-count').textContent = STORE.reviewCount.toLocaleString('en-US');
-  if ($('tp-viewall-count')) $('tp-viewall-count').textContent = STORE.reviewCount.toLocaleString('en-US');
   const pd = STORE.shipping.processingDays;
   $('assure-returns').textContent = `Free ${STORE.returnsDays}-day returns`;
   $('assure-ships').textContent = `Ships in ${pd} business day${pd === 1 ? '' : 's'}`;
-  // featured quote = first sentence of the featured review, verbatim
-  const fr = REVIEWS.find((r) => r.featured);
-  $('tp-quote-text').textContent = fr.text.match(/^.*?[.!?](?=\s|$)/)[0];
-  $('tp-quote-by').textContent = `— ${fr.name}, verified buyer`;
 
   /* ---- gallery ---- */
   const track = $('gallery-track');
@@ -123,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('qty-plus').disabled = state.qty >= MAX_QTY;
     $('atc-label').textContent = `Add to cart — ${money(state.qty * P.price)}`;
     $('sticky-title').textContent = `${P.short} – ${c.name}${state.qty > 1 ? ` × ${state.qty}` : ''}`;
-    $('sticky-price').innerHTML = `${money(state.qty * P.price)} <s style="margin-left:4px">${money(state.qty * P.compareAt)}</s>`;
+    $('sticky-price').innerHTML = money(state.qty * P.price);
     $('sticky-img').src = `${c.img}-480.webp`;
   }
   // keep the gallery badge in sync with the visible slide
@@ -172,10 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('load', checkSticky);
   checkSticky();
 
-  /* ---- countdown ---- */
-  const cdIds = { name: 'sale-name', ends: 'sale-ends', d: 'cd-d', h: 'cd-h', m: 'cd-m', s: 'cd-s' };
-  renderCountdown(cdIds); setInterval(() => renderCountdown(cdIds), 1000);
-
   /* ---- delivery timeline (calculated from today) ---- */
   function renderDelivery() {
     const est = Delivery.estimate();
@@ -212,60 +184,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ["What if my dog doesn't like it?", `You're covered by our ${STORE.returnsDays}-day money-back guarantee. Return it within ${STORE.returnsDays} days of delivery and we'll refund you in full. We'll even send the return label.`],
   ];
   $('faq-list').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}${icon('chevron-down')}</summary><div class="acc-body"><p>${a}</p></div></details>`).join('');
-
-  /* ---- reviews carousel ---- */
-  const rtrack = $('carousel-track');
-  const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  rtrack.innerHTML = REVIEWS.slice(0, 50).map((r) => { const c = Cart.color(r.color); return `
-    <article class="review">
-      <div class="review-card">
-        <div class="review-top">${tpStarsHTML(r.rating)}<span class="review-date">${fmtDate(r.date)}</span></div>
-        <h3>${r.title}</h3>
-        <blockquote><p>${r.text}</p></blockquote>
-        ${r.photo ? `<div class="review-photo"><img src="${r.photo}-480.webp" alt="Customer photo from ${r.name}" width="480" height="300" loading="lazy"></div>` : ''}
-        <div class="review-foot">
-          <div class="reviewer"><strong>${r.name}</strong><span class="verified">${icon('circle-check')}Verified buyer</span></div>
-          <a class="review-product" href="?color=${c.id}#buy" data-review-color="${c.id}"><img src="${c.img}-480.webp" alt="" width="40" height="40" loading="lazy"><span>${P.short} – ${c.name}</span></a>
-        </div>
-      </div>
-    </article>`; }).join('');
-  rtrack.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-review-color]'); if (!a) return;
-    e.preventDefault();
-    setColor(a.dataset.reviewColor); showColor(a.dataset.reviewColor);
-    history.replaceState(null, '', `?color=${a.dataset.reviewColor}#buy`);
-    $('buy').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-  });
-  // Carousel: one review per page, capped at CAROUSEL_MAX. Position reads
-  // "N / {STORE.reviewCount}" so it looks like a full-catalog slider.
-  const CAROUSEL_MAX = 50;
-  let page = 0;
-  const pages = () => Math.min(REVIEWS.length, CAROUSEL_MAX);
-  function renderCarousel() {
-    page = Math.max(0, Math.min(page, pages() - 1));
-    rtrack.style.transform = `translateX(-${page * 100}%)`;
-    $('rev-pos').textContent = `${page + 1} / ${STORE.carouselTotal.toLocaleString('en-US')} reviews`;
-    $('rev-prev').disabled = page === 0;
-    $('rev-next').disabled = page >= pages() - 1;
-    [...rtrack.children].forEach((el, i) => {
-      const visible = i === page;
-      el.setAttribute('aria-hidden', String(!visible));
-      el.querySelectorAll('a').forEach((a) => { a.tabIndex = visible ? 0 : -1; });
-    });
-  }
-  $('rev-prev').addEventListener('click', () => { page--; renderCarousel(); });
-  $('rev-next').addEventListener('click', () => { page++; renderCarousel(); });
-  let x0 = null;
-  rtrack.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  rtrack.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) < 40) return;
-    page = Math.max(0, Math.min(pages() - 1, page + (dx < 0 ? 1 : -1)));
-    renderCarousel();
-  });
-  window.addEventListener('resize', renderCarousel);
-  renderCarousel();
 
   /* ---- share ---- */
   $('share-btn').addEventListener('click', async () => {
