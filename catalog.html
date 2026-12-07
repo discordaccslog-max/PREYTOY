@@ -47,6 +47,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <h2>${P.title}</h2>
           <div class="card-dots" aria-label="Available in ${P.colors.map((c) => c.name).join(', ')}">${P.colors.map((c) => `<i style="--swatch:${c.hex}"></i>`).join('')}</div>
           <p class="card-price">${money(P.price)}</p>
+        </a>
+        <a class="card reveal" href="bulk.html">
+          <div class="card-img">
+            <img src="img/dog-blue-480.webp" srcset="img/dog-blue-480.webp 480w, img/dog-blue.webp 1024w" sizes="(max-width: 599px) 100vw, 300px" alt="${P.title} bulk packs" width="480" height="480">
+          </div>
+          <h2>${P.title} – Bulk Packs</h2>
+          <div class="card-dots" aria-label="Available in ${P.colors.map((c) => c.name).join(', ')}">${P.colors.map((c) => `<i style="--swatch:${c.hex}"></i>`).join('')}</div>
+          <p class="card-price">${STORE.packs.map((p) => `${p.size}pc`).join(' · ')}</p>
         </a>`;
     });
   </script>

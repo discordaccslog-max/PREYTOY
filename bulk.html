@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PawGlow Bulk Packs – 1, 2, 3, 5 or 10 Projectors | PawGlow Toys</title>
+  <meta name="description" content="Order the PawGlow 3D Dog Projector in packs of 1, 2, 3, 5 or 10.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('DC5UPNJC77U205ON8REG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="product" aria-label="Bulk packs">
+      <div class="container product-grid">
+        <div class="gallery">
+          <div class="gallery-main"><img class="bulk-img" id="bulk-img" src="img/dog-orange.webp" alt="" width="1024" height="1024" fetchpriority="high"></div>
+        </div>
+        <div class="buy">
+          <h1 class="product-title" id="bulk-title"></h1>
+          <p class="tagline">Order 1, 2, 3, 5 or 10 projectors in one go.</p>
+          <div class="price-row">
+            <span class="price" id="bulk-price"></span>
+            <span class="pack-each" id="bulk-each"></span>
+          </div>
+          <div>
+            <p class="field-label" id="pack-label">Pack: <span id="pack-name"></span></p>
+            <div class="packs" id="packs" role="radiogroup" aria-labelledby="pack-label"></div>
+          </div>
+          <div>
+            <p class="field-label" id="color-label">Color: <span id="color-name"></span></p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="color-label"></div>
+          </div>
+          <div class="buy-row">
+            <button class="btn btn-primary btn-lg atc" id="atc"><i data-icon="bag"></i><span id="atc-label">Add to cart</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const P = STORE.product;
+      const $ = (id) => document.getElementById(id);
+      const state = { pack: STORE.packs[0].size, color: P.colors[0].id };
+      $('bulk-title').textContent = `${P.title} – Bulk Packs`;
+      $('packs').innerHTML = STORE.packs.map((p) => `<button type="button" class="pack" role="radio" data-pack="${p.size}"><strong>${p.size}pc</strong><span>${money(p.price)}</span><small>${money(p.price / p.size)} each</small></button>`).join('');
+      $('swatches').innerHTML = P.colors.map((c) => `<button type="button" class="swatch" role="radio" data-color="${c.id}" style="--swatch:${c.hex}"><i></i>${c.name}</button>`).join('');
+      function render() {
+        const p = STORE.packs.find((x) => x.size === state.pack);
+        const c = Cart.color(state.color);
+        $('pack-name').textContent = `${p.size}pc`;
+        $('color-name').textContent = c.name;
+        $('bulk-price').innerHTML = `${money(p.price)}<small>${STORE.currency}</small>`;
+        $('bulk-each').textContent = `${money(p.price / p.size)} each`;
+        $('packs').querySelectorAll('[data-pack]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.pack) === state.pack)));
+        $('swatches').querySelectorAll('[data-color]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.color === state.color)));
+        $('bulk-img').src = `${c.img}.webp`;
+        $('bulk-img').alt = `${P.short} projector in ${c.name}`;
+        $('atc-label').textContent = `Add to cart — ${money(p.price)}`;
+      }
+      $('packs').addEventListener('click', (e) => { const b = e.target.closest('[data-pack]'); if (b) { state.pack = Number(b.dataset.pack); render(); } });
+      $('swatches').addEventListener('click', (e) => { const b = e.target.closest('[data-color]'); if (b) { state.color = b.dataset.color; render(); } });
+      $('atc').addEventListener('click', () => {
+        Cart.add(state.color, 1, state.pack);
+        $('atc').classList.add('added');
+        $('atc-label').textContent = 'Added to cart';
+        setTimeout(() => { $('atc').classList.remove('added'); render(); }, 1400);
+        openCart();
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

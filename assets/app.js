@@ -19,6 +19,14 @@ const STORE = {
       { id: 'blue', name: 'Blue', hex: '#2F8EE0', img: 'img/dog-blue' },
     ],
   },
+  // bulk packs (bulk.html): units per pack → pack price. Mirrored in api/checkout/pay.js PRICING.packs
+  packs: [
+    { size: 1, price: 37.99 },
+    { size: 2, price: 59.99 },
+    { size: 3, price: 75.99 },
+    { size: 5, price: 119.99 },
+    { size: 10, price: 219.99 },
+  ],
   addons: [
     { id: 'protection', name: 'Shipping Protection', desc: 'Cover for your order if it is lost, stolen or damaged in transit', price: 5 },
     { id: 'warranty', name: '1-Year Warranty', desc: 'Extends fault cover from 30 days to a full year', price: 5 },
@@ -87,10 +95,14 @@ const Cart = (() => {
   const listeners = [];
   const save = () => { store.set('pt-cart', state); listeners.forEach((fn) => fn(state)); };
   const color = (id) => STORE.product.colors.find((c) => c.id === id) || STORE.product.colors[0];
+  // a line is a single unit ({color, qty}) or a bulk pack ({color, qty, pack})
+  const key = (l) => (l.pack ? `${l.color}-${l.pack}pc` : l.color);
+  const linePrice = (l) => round2(l.qty * (l.pack ? STORE.packs.find((p) => p.size === l.pack).price : STORE.product.price));
+  const lineName = (l) => (l.pack ? `${color(l.color).name} · ${l.pack}pc pack` : color(l.color).name);
 
   function totals() {
     const qty = state.lines.reduce((n, l) => n + l.qty, 0);
-    const subtotal = round2(qty * STORE.product.price);
+    const subtotal = round2(state.lines.reduce((n, l) => n + linePrice(l), 0));
     const addons = STORE.addons.filter((a) => state.addons.includes(a.id));
     const addonTotal = addons.reduce((n, a) => n + a.price, 0);
     return { qty, subtotal, addons, addonTotal };
@@ -98,18 +110,22 @@ const Cart = (() => {
   return {
     get state() { return state; },
     color,
+    key,
+    linePrice,
+    lineName,
     totals,
     onChange(fn) { listeners.push(fn); },
-    add(colorId, qty = 1) {
-      const line = state.lines.find((l) => l.color === colorId);
-      if (line) line.qty += qty; else state.lines.push({ color: colorId, qty });
+    add(colorId, qty = 1, pack = 0) {
+      const k = key({ color: colorId, pack });
+      const line = state.lines.find((l) => key(l) === k);
+      if (line) line.qty += qty; else state.lines.push(pack ? { color: colorId, qty, pack } : { color: colorId, qty });
       save();
     },
-    setQty(colorId, qty) {
-      state.lines = state.lines.map((l) => (l.color === colorId ? { ...l, qty } : l)).filter((l) => l.qty > 0);
+    setQty(k, qty) {
+      state.lines = state.lines.map((l) => (key(l) === k ? { ...l, qty } : l)).filter((l) => l.qty > 0);
       save();
     },
-    remove(colorId) { state.lines = state.lines.filter((l) => l.color !== colorId); save(); },
+    remove(k) { state.lines = state.lines.filter((l) => key(l) !== k); save(); },
     toggleAddon(id, on) {
       state.addons = on ? [...new Set([...state.addons, id])] : state.addons.filter((a) => a !== id);
       save();
@@ -288,21 +304,21 @@ function renderCartDrawer() {
         <div class="cart-empty">${icon('bag')}<p>Your cart is empty</p><a class="btn btn-primary" href="index.html#buy" data-close>Shop the ${STORE.product.short}</a></div>` : `
         <div class="drawer-scroll">
           <p class="cart-ship">${icon('truck')}<span>Free tracked shipping · Arrives <strong>${Delivery.range(est.standard[0], est.standard[1])}</strong></span></p>
-          <ul class="cart-lines">${lines.map((l) => { const c = Cart.color(l.color); return `
+          <ul class="cart-lines">${lines.map((l) => { const c = Cart.color(l.color); const k = Cart.key(l); return `
             <li class="cart-line">
-              <a href="index.html?color=${c.id}#buy" class="cart-thumb"><img src="${c.img}-480.webp" alt="${P.short} in ${c.name}" width="72" height="72"></a>
+              <a href="${l.pack ? 'bulk.html' : `index.html?color=${c.id}#buy`}" class="cart-thumb"><img src="${c.img}-480.webp" alt="${P.short} in ${c.name}" width="72" height="72"></a>
               <div class="cart-line-info">
-                <p class="cart-line-title">${P.short} – ${c.name}</p>
+                <p class="cart-line-title">${P.short} – ${Cart.lineName(l)}</p>
                 <div class="cart-line-row">
-                  <div class="qty" role="group" aria-label="Quantity for ${c.name}">
-                    <button data-qty="${c.id}" data-d="-1" aria-label="Decrease quantity">${icon('minus')}</button>
+                  <div class="qty" role="group" aria-label="Quantity for ${Cart.lineName(l)}">
+                    <button data-qty="${k}" data-d="-1" aria-label="Decrease quantity">${icon('minus')}</button>
                     <span aria-live="polite">${l.qty}</span>
-                    <button data-qty="${c.id}" data-d="1" aria-label="Increase quantity">${icon('plus')}</button>
+                    <button data-qty="${k}" data-d="1" aria-label="Increase quantity">${icon('plus')}</button>
                   </div>
-                  <button class="link-btn" data-remove="${c.id}">Remove</button>
+                  <button class="link-btn" data-remove="${k}">Remove</button>
                 </div>
               </div>
-              <p class="cart-line-price">${money(l.qty * P.price)}</p>
+              <p class="cart-line-price">${money(Cart.linePrice(l))}</p>
             </li>`; }).join('')}
           </ul>
           <div class="cart-section">
@@ -321,7 +337,7 @@ function renderCartDrawer() {
         </div>`}
     </div>`;
   drawer.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
-    const line = Cart.state.lines.find((l) => l.color === b.dataset.qty);
+    const line = Cart.state.lines.find((l) => Cart.key(l) === b.dataset.qty);
     Cart.setQty(b.dataset.qty, Math.max(0, line.qty + Number(b.dataset.d)));
   }));
   drawer.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => Cart.remove(b.dataset.remove)));

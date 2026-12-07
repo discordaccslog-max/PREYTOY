@@ -16,12 +16,18 @@ const PRICING = {
   unitPrice: 37.99,
   addonPrice: 5.00,
   expressShipping: 14.95,
+  packs: { 1: 37.99, 2: 59.99, 3: 75.99, 5: 119.99, 10: 219.99 }, // bulk packs: units → pack price
   codes: { WELCOME5: 5 },
 };
 
 function expectedTotal(order) {
-  const qty = (order.lines || []).reduce((n, l) => n + (Number(l.qty) || 0), 0);
-  const subtotal = round2(qty * PRICING.unitPrice);
+  const subtotal = round2((order.lines || []).reduce((n, l) => {
+    const qty = Number(l.qty) || 0;
+    if (!l.pack) return n + qty * PRICING.unitPrice;
+    const price = PRICING.packs[l.pack];
+    if (!price) throw new Error(`Unknown pack size: ${l.pack}`);
+    return n + qty * price;
+  }, 0));
   const addons = (order.addons || []).length * PRICING.addonPrice;
   const shipping = order.ship?.id === 'express' ? PRICING.expressShipping : 0;
   const discount = PRICING.codes[order.totals?.code] || 0;
@@ -57,7 +63,8 @@ module.exports = async function handler(req, res) {
   if (!opaqueData) return res.status(400).json({ error: 'Payment token is missing' });
 
   // Amount sanity check: the client's total must match what the server computes.
-  const expected = expectedTotal(order);
+  let expected;
+  try { expected = expectedTotal(order); } catch (err) { return res.status(400).json({ error: err.message }); }
   const claimed = Number(order.totals?.total || 0);
   if (Math.abs(expected - claimed) > 0.01) {
     console.warn(`checkout/pay: amount mismatch — claimed ${claimed}, expected ${expected}`);
