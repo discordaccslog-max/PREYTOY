@@ -27,7 +27,7 @@ function confirmation(order) {
           <img src="${emailImg(l.img)}" alt="${escapeHtml(l.name)} ${escapeHtml(BRAND.name)} projector" width="72" height="72" style="display:block;width:72px;height:72px;border:1px solid ${COLORS.line};border-radius:8px;background:${COLORS.bg}">
         </td>
         <td valign="top" style="font-family:${FONT};font-size:15px;line-height:1.5">
-          <strong style="color:${COLORS.ink}">${escapeHtml(order.productTitle || 'PawGlow 3D Dog Projector')}</strong><br>
+          <strong style="color:${COLORS.ink}">${escapeHtml(l.title || order.productTitle || 'PawGlow 3D Dog Projector')}</strong><br>
           <span style="color:${COLORS.muted};font-size:14px">${escapeHtml(l.name)} &middot; Qty ${Number(l.qty) || 1}</span>
         </td>
         <td valign="top" align="right" style="font-family:${FONT};font-size:15px;font-weight:600;color:${COLORS.ink}">${money(l.price)}</td>

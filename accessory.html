@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessories | PawGlow Toys</title>
+  <meta name="description" content="PawGlow projector accessories.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('DC5UPNJC77U205ON8REG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="main">
+    <section class="product" aria-label="Product">
+      <div class="container product-grid">
+        <div class="gallery">
+          <div class="gallery-main"><img class="bulk-img" id="acc-img" src="" alt="" width="1024" height="1024" fetchpriority="high"></div>
+        </div>
+        <div class="buy">
+          <h1 class="product-title" id="acc-title"></h1>
+          <div class="price-row"><span class="price" id="acc-price"></span></div>
+          <p class="tagline" id="acc-desc"></p>
+          <ul class="benefits" id="acc-points"></ul>
+          <div class="buy-row">
+            <div class="qty qty-lg" id="qty-picker" role="group" aria-label="Quantity">
+              <button type="button" id="qty-minus" data-step="-1" aria-label="Decrease quantity"><i data-icon="minus"></i></button>
+              <span id="qty-value" aria-live="polite">1</span>
+              <button type="button" id="qty-plus" data-step="1" aria-label="Increase quantity"><i data-icon="plus"></i></button>
+            </div>
+            <button class="btn btn-primary btn-lg atc" id="atc"><i data-icon="bag"></i><span id="atc-label">Add to cart</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = (id) => document.getElementById(id);
+      const a = Cart.accessory(new URLSearchParams(location.search).get('id'));
+      if (!a) { location.replace('index.html'); return; }
+      const state = { qty: 1 };
+      document.title = `${a.name} | ${STORE.name}`;
+      $('acc-title').textContent = a.name;
+      $('acc-price').innerHTML = `${money(a.price)}<small>${STORE.currency}</small>`;
+      $('acc-desc').textContent = a.desc;
+      $('acc-points').innerHTML = a.points.map((t) => `<li>${icon('check')}${t}</li>`).join('');
+      $('acc-img').src = `${a.img}.webp`;
+      $('acc-img').alt = a.name;
+      function render() {
+        $('qty-value').textContent = state.qty;
+        $('qty-minus').disabled = state.qty <= 1;
+        $('qty-plus').disabled = state.qty >= 10;
+        $('atc-label').textContent = `Add to cart — ${money(state.qty * a.price)}`;
+      }
+      $('qty-picker').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-step]'); if (!b) return;
+        state.qty = Math.min(10, Math.max(1, state.qty + Number(b.dataset.step)));
+        render();
+      });
+      $('atc').addEventListener('click', () => {
+        Cart.addAcc(a.id, state.qty);
+        $('atc').classList.add('added');
+        $('atc-label').textContent = 'Added to cart';
+        setTimeout(() => { $('atc').classList.remove('added'); render(); }, 1400);
+        openCart();
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

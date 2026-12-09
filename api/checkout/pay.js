@@ -16,6 +16,7 @@ const PRICING = {
   unitPrice: 37.99,
   addonPrice: 5.00,
   expressShipping: 14.95,
+  accessories: { 'cable-extender': 52.99, 'carry-case': 39.99, 'wall-mount': 29.99, 'play-mat': 44.99, 'battery-base': 89.99 },
   packs: { 1: 37.99, 2: 59.99, 3: 75.99, 5: 119.99, 10: 219.99 }, // bulk packs: units → pack price
   codes: { WELCOME5: 5 },
 };
@@ -23,6 +24,11 @@ const PRICING = {
 function expectedTotal(order) {
   const subtotal = round2((order.lines || []).reduce((n, l) => {
     const qty = Number(l.qty) || 0;
+    if (l.acc) {
+      const accPrice = PRICING.accessories[l.acc];
+      if (!accPrice) throw new Error(`Unknown accessory: ${l.acc}`);
+      return n + qty * accPrice;
+    }
     if (!l.pack) return n + qty * PRICING.unitPrice;
     const price = PRICING.packs[l.pack];
     if (!price) throw new Error(`Unknown pack size: ${l.pack}`);

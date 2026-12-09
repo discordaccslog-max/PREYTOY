@@ -187,7 +187,7 @@
     const email = o.customer?.email || '';
     const phone = o.customer?.phone || '';
     const address = Array.isArray(o.address) ? o.address.map(esc).join('<br>') : '';
-    const items = (o.items || []).map((l) => `${l.qty || 1} × ${esc(l.name || '')} ${esc(o.productTitle || '')}`.trim()).join('<br>');
+    const items = (o.items || []).map((l) => `${l.qty || 1} × ${esc(l.name || '')} ${esc(l.title || o.productTitle || '')}`.trim()).join('<br>');
     const total = o.totals?.total != null ? money(o.totals.total) : '';
 
     const right = st === 'needs'

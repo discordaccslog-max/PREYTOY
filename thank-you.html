@@ -73,7 +73,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       let o = null;
       try { o = JSON.parse(sessionStorage.getItem('pt-order')) || JSON.parse(localStorage.getItem('pt-last-order')); } catch { o = null; }
       if (!o) {
-        main.innerHTML = `<div class="ty-card"><h1 style="font-size:26px">No recent order found</h1><p>Your cart is waiting for you in the store.</p><div><a class="btn btn-primary" href="index.html#buy">Back to the store</a></div></div>`;
+        main.innerHTML = `<div class="ty-card"><h1 style="font-size:26px">No recent order found</h1><p>Your cart is waiting for you in the store.</p><div><a class="btn btn-primary" href="product.html#buy">Back to the store</a></div></div>`;
         return;
       }
       const placed = new Date(o.placed);
@@ -99,7 +99,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <section class="ty-card" aria-labelledby="ty-sum">
           <h2 id="ty-sum">Order summary</h2>
           <ul class="sum-lines">
-            ${o.lines.map((l) => `<li class="sum-line"><span class="sum-thumb"><img src="${l.img}-480.webp" alt="" width="64" height="64"><span class="sum-qty">${l.qty}</span></span><span class="sum-name"><strong>${STORE.product.title}</strong><small>${l.name}</small></span><span class="sum-price">${money(l.price)}</span></li>`).join('')}
+            ${o.lines.map((l) => `<li class="sum-line"><span class="sum-thumb"><img src="${l.img}-480.webp" alt="" width="64" height="64"><span class="sum-qty">${l.qty}</span></span><span class="sum-name"><strong>${l.title || STORE.product.title}</strong><small>${l.name}</small></span><span class="sum-price">${money(l.price)}</span></li>`).join('')}
             ${o.addons.map((x) => `<li class="sum-line"><span class="sum-thumb sum-thumb-ico">${icon('shield-check')}</span><span class="sum-name"><strong>${x.name}</strong></span><span class="sum-price">${money(x.price)}</span></li>`).join('')}
           </ul>
           <dl class="sum-totals">

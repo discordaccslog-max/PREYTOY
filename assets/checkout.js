@@ -67,8 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const c = calc();
     $('sum-lines').innerHTML = Cart.state.lines.map((l) => { const col = Cart.color(l.color); return `
       <li class="sum-line">
-        <span class="sum-thumb"><img src="${col.img}-480.webp" alt="${P.short} in ${Cart.lineName(l)}" width="64" height="64"><span class="sum-qty" aria-label="Quantity ${l.qty}">${l.qty}</span></span>
-        <span class="sum-name"><strong>${P.title}</strong><small>${Cart.lineName(l)}</small></span>
+        <span class="sum-thumb"><img src="${Cart.lineImg(l)}-480.webp" alt="" width="64" height="64"><span class="sum-qty" aria-label="Quantity ${l.qty}">${l.qty}</span></span>
+        <span class="sum-name"><strong>${Cart.lineTitle(l)}</strong><small>${Cart.lineName(l)}</small></span>
         <span class="sum-price">${money(Cart.linePrice(l))}</span>
       </li>`; }).join('') + c.addons.map((a) => `
       <li class="sum-line sum-line-addon">
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         zip: fd.get('zip') || '',
       },
       address: fd.get('address1') ? [fd.get('first') + ' ' + fd.get('last'), fd.get('address1'), fd.get('address2'), `${fd.get('city')}, ${fd.get('state')} ${fd.get('zip')}`, 'United States'].filter(Boolean) : null,
-      lines: Cart.state.lines.map((l) => ({ ...l, name: Cart.lineName(l), img: Cart.color(l.color).img, price: Cart.linePrice(l) })),
+      lines: Cart.state.lines.map((l) => ({ ...l, title: Cart.lineTitle(l), name: Cart.lineName(l), img: Cart.lineImg(l), price: Cart.linePrice(l) })),
       addons: c.addons.map((a) => ({ id: a.id, name: a.name, price: a.price })),
       ship: { id: m.id, name: m.name, carrier: m.carrier, price: m.price, window: Delivery.windowText(m) },
       totals: { subtotal: c.subtotal, code: co.code, codeOff: c.codeOff, ship: c.ship, total: c.total, qty: c.qty },

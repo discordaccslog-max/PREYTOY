@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/catalog.html", "destination": "/", "permanent": true },
+    { "source": "/catalog", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/refund-request", "destination": "/refund-request.html" },
     { "source": "/admin/send", "destination": "/admin/send.html" }

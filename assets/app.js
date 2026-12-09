@@ -27,6 +27,14 @@ const STORE = {
     { size: 5, price: 119.99 },
     { size: 10, price: 219.99 },
   ],
+  // accessory listings (accessory.html?id=…). Prices mirrored in api/checkout/pay.js PRICING.accessories
+  accessories: [
+    { id: 'cable-extender', name: 'Power Cable Extender', price: 52.99, img: 'img/acc-cable-extender', desc: 'Adds 10 ft of reach so you can set the projector in the middle of the room instead of right next to an outlet.', points: ['10 ft extension cable', 'Plugs in between the projector cable and the outlet', 'Flat cable that lies along the floor'] },
+    { id: 'carry-case', name: 'Travel Carry Case', price: 39.99, img: 'img/acc-carry-case', desc: 'A padded zip case that holds the projector and its cable, for trips to the cabin, grandparents or the dog sitter.', points: ['Padded shell protects the projector', 'Inner pocket for the power cable', 'Carry handle'] },
+    { id: 'wall-mount', name: 'Wall & Shelf Mount', price: 29.99, img: 'img/acc-wall-mount', desc: 'Holds the projector up on a wall or shelf and angles it down at the floor, keeping it out of reach of curious paws.', points: ['Wall screws and anchors included', 'Also sits flat on a shelf', 'Tilts to aim the projection'] },
+    { id: 'play-mat', name: 'Glow Play Mat', price: 44.99, img: 'img/acc-play-mat', desc: 'A dark, low-pile mat that gives the projection a clean surface to land on, so the glowing holes and squirrels stand out.', points: ['5 × 3 ft', 'Non-slip backing', 'Machine washable'] },
+    { id: 'battery-base', name: 'Cordless Battery Base', price: 89.99, img: 'img/acc-battery-base', desc: 'A rechargeable base the projector sits on, so you can play anywhere in the house without running a cable.', points: ['Rechargeable via USB-C', 'Projector clicks onto the base', 'Charging cable included'] },
+  ],
   addons: [
     { id: 'protection', name: 'Shipping Protection', desc: 'Cover for your order if it is lost, stolen or damaged in transit', price: 5 },
     { id: 'warranty', name: '1-Year Warranty', desc: 'Extends fault cover from 30 days to a full year', price: 5 },
@@ -95,10 +103,16 @@ const Cart = (() => {
   const listeners = [];
   const save = () => { store.set('pt-cart', state); listeners.forEach((fn) => fn(state)); };
   const color = (id) => STORE.product.colors.find((c) => c.id === id) || STORE.product.colors[0];
-  // a line is a single unit ({color, qty}) or a bulk pack ({color, qty, pack})
-  const key = (l) => (l.pack ? `${l.color}-${l.pack}pc` : l.color);
-  const linePrice = (l) => round2(l.qty * (l.pack ? STORE.packs.find((p) => p.size === l.pack).price : STORE.product.price));
-  const lineName = (l) => (l.pack ? `${color(l.color).name} · ${l.pack}pc pack` : color(l.color).name);
+  // a line is a single unit ({color, qty}), a bulk pack ({color, qty, pack}) or an accessory ({acc, qty})
+  const accessory = (id) => STORE.accessories.find((a) => a.id === id);
+  const key = (l) => (l.acc ? `acc-${l.acc}` : l.pack ? `${l.color}-${l.pack}pc` : l.color);
+  const linePrice = (l) => round2(l.qty * (l.acc ? accessory(l.acc).price : l.pack ? STORE.packs.find((p) => p.size === l.pack).price : STORE.product.price));
+  const lineName = (l) => (l.acc ? 'Accessory' : l.pack ? `${color(l.color).name} · ${l.pack}pc pack` : color(l.color).name);
+  const lineTitle = (l) => (l.acc ? accessory(l.acc).name : STORE.product.title);
+  const lineImg = (l) => (l.acc ? accessory(l.acc).img : color(l.color).img);
+  const lineHref = (l) => (l.acc ? `accessory.html?id=${l.acc}` : l.pack ? 'bulk.html' : `product.html?color=${l.color}#buy`);
+  // only accessory lines that still exist in the config
+  state.lines = state.lines.filter((l) => !l.acc || accessory(l.acc));
 
   function totals() {
     const qty = state.lines.reduce((n, l) => n + l.qty, 0);
@@ -111,8 +125,12 @@ const Cart = (() => {
     get state() { return state; },
     color,
     key,
+    accessory,
     linePrice,
     lineName,
+    lineTitle,
+    lineImg,
+    lineHref,
     totals,
     onChange(fn) { listeners.push(fn); },
     add(colorId, qty = 1, pack = 0) {
@@ -123,6 +141,11 @@ const Cart = (() => {
     },
     setQty(k, qty) {
       state.lines = state.lines.map((l) => (key(l) === k ? { ...l, qty } : l)).filter((l) => l.qty > 0);
+      save();
+    },
+    addAcc(id, qty = 1) {
+      const line = state.lines.find((l) => l.acc === id);
+      if (line) line.qty += qty; else state.lines.push({ acc: id, qty });
       save();
     },
     remove(k) { state.lines = state.lines.filter((l) => key(l) !== k); save(); },
@@ -199,10 +222,10 @@ function renderChrome() {
           <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">${icon('menu')}</button>
           ${logoLink()}
           <nav class="main-nav" aria-label="Main">
-            <a href="index.html#buy">Shop</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="catalog.html">Catalog</a>
+            <a href="product.html#buy">Shop</a><a href="product.html#how">How it works</a><a href="product.html#faq">FAQ</a><a href="index.html">Catalog</a>
           </nav>
           <div class="header-actions">
-            <a class="btn btn-sm btn-dark shop-now" href="index.html#buy">Shop now</a>
+            <a class="btn btn-sm btn-dark shop-now" href="product.html#buy">Shop now</a>
             <button class="icon-btn cart-btn" aria-label="Open cart">${icon('bag')}<span class="cart-count" hidden>0</span></button>
           </div>
         </div>
@@ -211,7 +234,7 @@ function renderChrome() {
         <div class="scrim" data-close></div>
         <nav class="mobile-nav-panel" aria-label="Mobile">
           <div class="mobile-nav-head">${logoLink()}<button class="icon-btn" data-close aria-label="Close menu">${icon('x')}</button></div>
-          <a href="index.html#buy" data-close>Shop</a><a href="index.html#how" data-close>How it works</a><a href="index.html#faq" data-close>FAQ</a><a href="catalog.html" data-close>Catalog</a><a href="policies.html#contact" data-close>Contact</a>
+          <a href="product.html#buy" data-close>Shop</a><a href="product.html#how" data-close>How it works</a><a href="product.html#faq" data-close>FAQ</a><a href="index.html" data-close>Catalog</a><a href="policies.html#contact" data-close>Contact</a>
         </nav>
       </div>`;
   }
@@ -223,7 +246,7 @@ function renderChrome() {
           ${logoLink()}
           <p>Projected squirrels for your dog to stalk, chase and pounce on. Nothing to chew, swallow or lose.</p>
         </div>
-        <div><h3>Shop</h3><a href="index.html#buy">${STORE.product.title}</a><a href="index.html#how">How it works</a><a href="catalog.html">Catalog</a></div>
+        <div><h3>Shop</h3><a href="product.html#buy">${STORE.product.title}</a><a href="product.html#how">How it works</a><a href="index.html">Catalog</a></div>
         <div><h3>Help</h3><a href="policies.html#shipping">Shipping</a><a href="policies.html#returns">Returns & refunds</a><a href="policies.html#warranty">Warranty</a><a href="policies.html#contact">Contact us</a></div>
         <div><h3>Legal</h3><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#terms">Terms of service</a></div>
       </div>
@@ -301,16 +324,16 @@ function renderCartDrawer() {
     <div class="drawer-panel">
       <div class="drawer-head"><h2>Your cart</h2><button class="icon-btn" data-close aria-label="Close cart">${icon('x')}</button></div>
       ${lines.length === 0 ? `
-        <div class="cart-empty">${icon('bag')}<p>Your cart is empty</p><a class="btn btn-primary" href="index.html#buy" data-close>Shop the ${STORE.product.short}</a></div>` : `
+        <div class="cart-empty">${icon('bag')}<p>Your cart is empty</p><a class="btn btn-primary" href="product.html#buy" data-close>Shop the ${STORE.product.short}</a></div>` : `
         <div class="drawer-scroll">
           <p class="cart-ship">${icon('truck')}<span>Free tracked shipping · Arrives <strong>${Delivery.range(est.standard[0], est.standard[1])}</strong></span></p>
           <ul class="cart-lines">${lines.map((l) => { const c = Cart.color(l.color); const k = Cart.key(l); return `
             <li class="cart-line">
-              <a href="${l.pack ? 'bulk.html' : `index.html?color=${c.id}#buy`}" class="cart-thumb"><img src="${c.img}-480.webp" alt="${P.short} in ${c.name}" width="72" height="72"></a>
+              <a href="${Cart.lineHref(l)}" class="cart-thumb"><img src="${Cart.lineImg(l)}-480.webp" alt="" width="72" height="72"></a>
               <div class="cart-line-info">
-                <p class="cart-line-title">${P.short} – ${Cart.lineName(l)}</p>
+                <p class="cart-line-title">${l.acc ? Cart.lineTitle(l) : `${P.short} – ${Cart.lineName(l)}`}</p>
                 <div class="cart-line-row">
-                  <div class="qty" role="group" aria-label="Quantity for ${Cart.lineName(l)}">
+                  <div class="qty" role="group" aria-label="Quantity for ${l.acc ? Cart.lineTitle(l) : Cart.lineName(l)}">
                     <button data-qty="${k}" data-d="-1" aria-label="Decrease quantity">${icon('minus')}</button>
                     <span aria-live="polite">${l.qty}</span>
                     <button data-qty="${k}" data-d="1" aria-label="Increase quantity">${icon('plus')}</button>
