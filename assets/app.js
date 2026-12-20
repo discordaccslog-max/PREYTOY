@@ -29,11 +29,11 @@ const STORE = {
   ],
   // accessory listings (accessory.html?id=…). Prices mirrored in api/checkout/pay.js PRICING.accessories
   accessories: [
-    { id: 'cable-extender', name: 'Power Cable Extender', price: 52.99, img: 'img/acc-cable-extender', desc: 'Adds 10 ft of reach so you can set the projector in the middle of the room instead of right next to an outlet.', points: ['10 ft extension cable', 'Plugs in between the projector cable and the outlet', 'Flat cable that lies along the floor'] },
-    { id: 'carry-case', name: 'Travel Carry Case', price: 39.99, img: 'img/acc-carry-case', desc: 'A padded zip case that holds the projector and its cable, for trips to the cabin, grandparents or the dog sitter.', points: ['Padded shell protects the projector', 'Inner pocket for the power cable', 'Carry handle'] },
-    { id: 'wall-mount', name: 'Wall & Shelf Mount', price: 29.99, img: 'img/acc-wall-mount', desc: 'Holds the projector up on a wall or shelf and angles it down at the floor, keeping it out of reach of curious paws.', points: ['Wall screws and anchors included', 'Also sits flat on a shelf', 'Tilts to aim the projection'] },
-    { id: 'play-mat', name: 'Glow Play Mat', price: 44.99, img: 'img/acc-play-mat', desc: 'A dark, low-pile mat that gives the projection a clean surface to land on, so the glowing holes and squirrels stand out.', points: ['5 × 3 ft', 'Non-slip backing', 'Machine washable'] },
-    { id: 'battery-base', name: 'Cordless Battery Base', price: 89.99, img: 'img/acc-battery-base', desc: 'A rechargeable base the projector sits on, so you can play anywhere in the house without running a cable.', points: ['Rechargeable via USB-C', 'Projector clicks onto the base', 'Charging cable included'] },
+    { id: 'v2-mini', name: 'PawGlow V2 Mini Version', price: 26.99, img: 'img/acc-v2-mini' },
+    { id: 'app-control', name: 'PawGlow App Control Accessory', price: 55.99, img: 'img/acc-app-control' },
+    { id: 'supply-kit', name: 'PawGlow Extra Full Supply Kit', price: 62.99, img: 'img/acc-supply-kit' },
+    { id: 'resell-access', name: 'PawGlow Bulk Buy Resell Access', price: 60.00, img: 'img/acc-resell-access' },
+    { id: 'longer-battery', name: 'Longer Battery PawGlow Toy 1x', price: 73.99, img: 'img/acc-longer-battery' },
   ],
   addons: [
     { id: 'protection', name: 'Shipping Protection', desc: 'Cover for your order if it is lost, stolen or damaged in transit', price: 5 },
@@ -107,7 +107,7 @@ const Cart = (() => {
   const accessory = (id) => STORE.accessories.find((a) => a.id === id);
   const key = (l) => (l.acc ? `acc-${l.acc}` : l.pack ? `${l.color}-${l.pack}pc` : l.color);
   const linePrice = (l) => round2(l.qty * (l.acc ? accessory(l.acc).price : l.pack ? STORE.packs.find((p) => p.size === l.pack).price : STORE.product.price));
-  const lineName = (l) => (l.acc ? 'Accessory' : l.pack ? `${color(l.color).name} · ${l.pack}pc pack` : color(l.color).name);
+  const lineName = (l) => (l.acc ? '' : l.pack ? `${color(l.color).name} · ${l.pack}pc pack` : color(l.color).name);
   const lineTitle = (l) => (l.acc ? accessory(l.acc).name : STORE.product.title);
   const lineImg = (l) => (l.acc ? accessory(l.acc).img : color(l.color).img);
   const lineHref = (l) => (l.acc ? `accessory.html?id=${l.acc}` : l.pack ? 'bulk.html' : `product.html?color=${l.color}#buy`);

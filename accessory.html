@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accessories | PawGlow Toys</title>
-  <meta name="description" content="PawGlow projector accessories.">
+  <title>PawGlow Toys</title>
+  <meta name="description" content="Shop PawGlow Toys.">
   <meta name="theme-color" content="#141414">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,8 +61,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       document.title = `${a.name} | ${STORE.name}`;
       $('acc-title').textContent = a.name;
       $('acc-price').innerHTML = `${money(a.price)}<small>${STORE.currency}</small>`;
-      $('acc-desc').textContent = a.desc;
-      $('acc-points').innerHTML = a.points.map((t) => `<li>${icon('check')}${t}</li>`).join('');
+      $('acc-desc').textContent = a.desc || '';
+      $('acc-desc').hidden = !a.desc;
+      $('acc-points').innerHTML = (a.points || []).map((t) => `<li>${icon('check')}${t}</li>`).join('');
+      $('acc-points').hidden = !(a.points || []).length;
       $('acc-img').src = `${a.img}.webp`;
       $('acc-img').alt = a.name;
       function render() {

@@ -16,7 +16,7 @@ const PRICING = {
   unitPrice: 37.99,
   addonPrice: 5.00,
   expressShipping: 14.95,
-  accessories: { 'cable-extender': 52.99, 'carry-case': 39.99, 'wall-mount': 29.99, 'play-mat': 44.99, 'battery-base': 89.99 },
+  accessories: { 'v2-mini': 26.99, 'app-control': 55.99, 'supply-kit': 62.99, 'resell-access': 60.00, 'longer-battery': 73.99 },
   packs: { 1: 37.99, 2: 59.99, 3: 75.99, 5: 119.99, 10: 219.99 }, // bulk packs: units → pack price
   codes: { WELCOME5: 5 },
 };

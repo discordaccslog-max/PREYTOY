@@ -28,7 +28,7 @@ function confirmation(order) {
         </td>
         <td valign="top" style="font-family:${FONT};font-size:15px;line-height:1.5">
           <strong style="color:${COLORS.ink}">${escapeHtml(l.title || order.productTitle || 'PawGlow 3D Dog Projector')}</strong><br>
-          <span style="color:${COLORS.muted};font-size:14px">${escapeHtml(l.name)} &middot; Qty ${Number(l.qty) || 1}</span>
+          <span style="color:${COLORS.muted};font-size:14px">${l.name ? `${escapeHtml(l.name)} &middot; ` : ''}Qty ${Number(l.qty) || 1}</span>
         </td>
         <td valign="top" align="right" style="font-family:${FONT};font-size:15px;font-weight:600;color:${COLORS.ink}">${money(l.price)}</td>
       </tr>
