@@ -29,11 +29,11 @@ const STORE = {
   ],
   // accessory listings (accessory.html?id=…). Prices mirrored in api/checkout/pay.js PRICING.accessories
   accessories: [
-    { id: 'v2-mini', name: 'PawGlow V2 Mini Version', price: 26.99, img: 'img/acc-v2-mini' },
-    { id: 'app-control', name: 'PawGlow App Control Accessory', price: 55.99, img: 'img/acc-app-control' },
-    { id: 'supply-kit', name: 'PawGlow Extra Full Supply Kit', price: 62.99, img: 'img/acc-supply-kit' },
-    { id: 'resell-access', name: 'PawGlow Bulk Buy Resell Access', price: 60.00, img: 'img/acc-resell-access' },
-    { id: 'longer-battery', name: 'Longer Battery PawGlow Toy 1x', price: 73.99, img: 'img/acc-longer-battery' },
+    { id: 'v2-mini', name: 'PawGlow V2 Mini Version', price: 26.99, img: 'img/acc-v2-mini', desc: "A smaller version of the PawGlow. It projects the same glowing holes and popping squirrels for your dog to chase, from a compact projector that's easy to move from room to room.", points: ["Same squirrel hunt as the full-size PawGlow", "Compact size for small rooms and apartments", "All light, nothing to chew or swallow"] },
+    { id: 'app-control', name: 'PawGlow App Control Accessory', price: 55.99, img: 'img/acc-app-control', desc: "Control your PawGlow from your phone. Switch the projection on and off from the couch without getting up.", points: ["Turn PawGlow on and off from your phone", "Works with your PawGlow projector", "No need to reach the projector mid-chase"] },
+    { id: 'supply-kit', name: 'PawGlow Extra Full Supply Kit', price: 62.99, img: 'img/acc-supply-kit', desc: "A full kit of extra supplies for your PawGlow, so you have spares on hand and everything you need in one box.", points: ["Extra supplies for your PawGlow", "Everything packed in one kit", "Handy as a backup or for a second room"] },
+    { id: 'resell-access', name: 'PawGlow Bulk Buy Resell Access', price: 60.00, img: 'img/acc-resell-access', desc: "For pet shops and resellers who want to stock PawGlow. Gives you access to bulk buying so you can resell PawGlow to your own customers.", points: ["Access to bulk buying for resale", "Made for pet shops and online sellers", "Questions? Email orders@pawglowtoys.com"] },
+    { id: 'longer-battery', name: 'Longer Battery PawGlow Toy 1x', price: 73.99, img: 'img/acc-longer-battery', desc: "One PawGlow projector with a longer-lasting battery, so playtime can keep going without being tied to an outlet.", points: ["1 PawGlow projector", "Longer-lasting battery", "Same glowing squirrel hunt your dog loves to chase"] },
   ],
   addons: [
     { id: 'protection', name: 'Shipping Protection', desc: 'Cover for your order if it is lost, stolen or damaged in transit', price: 5 },
